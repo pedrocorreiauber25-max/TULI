@@ -227,6 +227,14 @@
     }
   }
   async function completeLogin(user) {
+    const previousOwner=localStorage.getItem('tuli-auth-owner');
+    if(previousOwner && previousOwner!==user.id){
+      ['tuli-child-profile','tuli-v2-profile','tuli-cloud-child-id','tuli-routine-steps','tuli-routine-done','tuli-custom-cards','tuli-favorites','tuli-daily-checkins','tuli-v2-activities'].forEach(k=>localStorage.removeItem(k));
+      localStorage.setItem('tuli-auth-owner',user.id);
+      window.location.reload();
+      return;
+    }
+    localStorage.setItem('tuli-auth-owner',user.id);
     currentUser=user;
     const {error}=await client.from('parent_profiles').upsert({id:user.id,display_name:user.user_metadata?.display_name||null},{onConflict:'id'});
     if(error){message('A conta entrou, mas não foi possível preparar o perfil familiar. Tente novamente.',true);return;}
