@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuli-demo-v5";
+const CACHE_NAME = "tuli-demo-v6";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
