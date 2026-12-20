@@ -67,7 +67,7 @@
       <form id="tuliLoginForm">
         <label for="tuliEmail">E-mail</label><input id="tuliEmail" type="email" autocomplete="email" required maxlength="254">
         <label for="tuliPassword">Palavra-passe</label><input id="tuliPassword" type="password" autocomplete="current-password" required>
-        <div class="auth-actions"><button class="auth-primary" type="submit">Entrar</button><button class="auth-secondary" type="button" id="tuliCreate">Criar conta familiar</button><button class="auth-link" type="button" id="tuliForgot">Esqueci a palavra-passe</button></div>
+        <div class="auth-actions"><button class="auth-primary" type="submit">Entrar</button><button class="auth-secondary" type="button" id="tuliCreate">Criar conta familiar</button><button class="auth-link" type="button" id="tuliForgot">Esqueci a senha</button></div>
         <p class="auth-message" aria-live="polite"></p>
       </form>
       <p class="auth-small">Os dados da família ficam protegidos por regras de acesso no servidor. Não use esta versão de demonstração com dados clínicos ou documentos pessoais.</p>`);
@@ -76,10 +76,10 @@
       e.preventDefault(); if(busy)return;
       const email=content.querySelector('#tuliEmail').value.trim();
       const password=content.querySelector('#tuliPassword').value;
-      setBusy(true); message('A verificando seus dados…');
+      setBusy(true); message('Verificando seus dados…');
       const {data,error}=await client.auth.signInWithPassword({email,password});
       setBusy(false);
-      if(error){message('Não foi possível entrar. Confira o e-mail e a palavra-passe e tente novamente.',true);return;}
+      if(error){message('Não foi possível entrar. Confira o e-mail e a senha e tente novamente.',true);return;}
       await completeLogin(data.user);
     });
     content.querySelector('#tuliCreate').onclick=showSignup;
@@ -87,12 +87,12 @@
     open();
   }
   function showSignup() {
-    page('Criar conta familiar','Crie uma conta de adulto responsável. A criança não precisa de e-mail nem de palavra-passe.',`
+    page('Criar conta familiar','Crie uma conta de adulto responsável. A criança não precisa de e-mail nem de senha.',`
       <form id="tuliSignupForm">
         <label for="tuliAdultName">Seu nome (opcional)</label><input id="tuliAdultName" autocomplete="name" maxlength="80">
         <label for="tuliEmail">E-mail</label><input id="tuliEmail" type="email" autocomplete="email" required maxlength="254">
-        <label for="tuliPassword">Criar palavra-passe</label><input id="tuliPassword" type="password" autocomplete="new-password" minlength="12" required>
-        <p class="auth-small">Use pelo menos 12 caracteres. Prefira uma palavra-passe exclusiva, que não use em outros sites.</p>
+        <label for="tuliPassword">Criar senha</label><input id="tuliPassword" type="password" autocomplete="new-password" minlength="12" required>
+        <p class="auth-small">Use pelo menos 12 caracteres. Prefira uma senha exclusiva, que não use em outros sites.</p>
         <div class="auth-actions"><button class="auth-primary" type="submit">Criar conta</button><button class="auth-link" type="button" id="tuliBack">Voltar ao acesso</button></div>
         <p class="auth-message" aria-live="polite"></p>
       </form>`);
@@ -101,7 +101,7 @@
       const email=content.querySelector('#tuliEmail').value.trim();
       const password=content.querySelector('#tuliPassword').value;
       const name=content.querySelector('#tuliAdultName').value.trim();
-      if(password.length<12){message('A palavra-passe precisa ter pelo menos 12 caracteres.',true);return;}
+      if(password.length<12){message('A senha precisa ter pelo menos 12 caracteres.',true);return;}
       setBusy(true);message('Criando sua conta…');
       const {data,error}=await client.auth.signUp({email,password,options:{emailRedirectTo:baseRedirect(),data:{display_name:name}}});
       setBusy(false);
@@ -113,7 +113,7 @@
     open();
   }
   function showForgot() {
-    page('Recuperar palavra-passe','Vamos enviar um link de recuperação para o endereço de e-mail associado à sua conta.',`
+    page('Recuperar senha','Vamos enviar um link de recuperação para o endereço de e-mail associado à sua conta.',`
       <form id="tuliForgotForm">
         <label for="tuliEmail">E-mail</label><input id="tuliEmail" type="email" autocomplete="email" required maxlength="254">
         <div class="auth-actions"><button class="auth-primary" type="submit">Enviar link de recuperação</button><button class="auth-link" type="button" id="tuliBack">Voltar</button></div>
@@ -132,11 +132,11 @@
     open();
   }
   function showRecovery() {
-    page('Criar nova palavra-passe','Escolha uma palavra-passe exclusiva para proteger sua conta.',`
+    page('Criar nova senha','Escolha uma senha exclusiva para proteger sua conta.',`
       <form id="tuliRecoveryForm">
-        <label for="tuliNewPassword">Nova palavra-passe</label><input id="tuliNewPassword" type="password" autocomplete="new-password" minlength="12" required>
-        <label for="tuliConfirmPassword">Confirmar palavra-passe</label><input id="tuliConfirmPassword" type="password" autocomplete="new-password" minlength="12" required>
-        <div class="auth-actions"><button class="auth-primary" type="submit">Guardar nova palavra-passe</button></div>
+        <label for="tuliNewPassword">Nova senha</label><input id="tuliNewPassword" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="tuliConfirmPassword">Confirmar senha</label><input id="tuliConfirmPassword" type="password" autocomplete="new-password" minlength="12" required>
+        <div class="auth-actions"><button class="auth-primary" type="submit">Guardar nova senha</button></div>
         <p class="auth-message" aria-live="polite"></p>
       </form>`);
     content.querySelector('#tuliRecoveryForm').addEventListener('submit',async e=>{
@@ -145,11 +145,11 @@
       const c=content.querySelector('#tuliConfirmPassword').value;
       if(p.length<12){message('Use pelo menos 12 caracteres.',true);return;}
       if(p!==c){message('As palavras-passe não coincidem.',true);return;}
-      setBusy(true);message('Atualizando palavra-passe…');
+      setBusy(true);message('Atualizando senha…');
       const {error}=await client.auth.updateUser({password:p});
       setBusy(false);
       if(error){message('Não foi possível atualizar. Solicite um novo link de recuperação.',true);return;}
-      message('Palavra-passe atualizada. Sua conta está protegida com a nova palavra-passe.');
+      message('Palavra-passe atualizada. Sua conta está protegida com a nova senha.');
       setTimeout(()=>completeLogin(currentUser),700);
     });
     open();
