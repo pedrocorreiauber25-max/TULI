@@ -32,3 +32,10 @@ A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete de
 - Atividade infantil com 12 desafios de classificação por categorias (animais, alimentos, transportes, roupas, utensílios, móveis, frutas, higiene e brinquedos).
 - As opções aparecem em ordem variável, com repetição da instrução, tentativa sem punição e reforço positivo.
 - A participação é registada no contador geral de atividades; não é uma avaliação clínica ou diagnóstica.
+
+
+### Jogo de padrões
+
+- 12 desafios visuais de sequências e padrões com cores, formas, animais, alimentos e objetos.
+- Alternativas em ordem variável, repetição da instrução, tentativa sem punição e reforço positivo.
+- A atividade não exige resposta falada e não é uma avaliação clínica.
