@@ -10,7 +10,7 @@ A versão publicada no GitHub Pages é uma PWA de demonstração em evolução. 
 - A confirmação de e-mail, recuperação de palavra-passe e URLs de redirecionamento têm de ser configuradas e testadas no Supabase Auth.
 - A interface permite terminar a sessão local, encerrar as outras sessões e encerrar todas as sessões.
 - A lista de dispositivos individuais e a revogação por aparelho específico ainda exigem um serviço seguro de gestão de dispositivos.
-- A sincronização inicial do perfil infantil está ligada à tabela child_profiles; histórico completo, rotinas, cartões personalizados e registos diários ainda precisam de sincronização própria.
+- O perfil infantil é sincronizado em child_profiles. Rotinas visuais, cartões personalizados, frases favoritas e contador de atividades são sincronizados em child_app_state. Os registos diários livres continuam apenas no dispositivo e não são enviados para a nuvem nesta fase.
 
 ## Dados e privacidade
 - RLS deve permanecer ativa em todas as tabelas expostas.
