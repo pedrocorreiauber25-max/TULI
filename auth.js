@@ -6,6 +6,8 @@
   let client = null;
   let currentUser = null;
   let busy = false;
+  let syncTimer = null;
+  let syncingState = false;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -204,7 +206,31 @@
       data=retry.data;error=retry.error;
     }
     if(error){console.error('TULI profile sync error',error);return;}
-    if(data?.id)localStorage.setItem('tuli-cloud-child-id',data.id);
+    if(data?.id){localStorage.setItem('tuli-cloud-child-id',data.id);await syncAppState();}
+  }
+  async function syncAppState() {
+    if(!currentUser||syncingState||!window.tuliExportFamilyState)return;
+    const childId=localStorage.getItem('tuli-cloud-child-id');
+    if(!childId)return;
+    syncingState=true;
+    try{
+      const state=window.tuliExportFamilyState();
+      const {error}=await client.from('child_app_state').upsert({parent_id:currentUser.id,child_id:childId,state},{onConflict:'child_id'});
+      if(error)console.error('TULI app state sync error',error);
+    }finally{syncingState=false;}
+  }
+  function scheduleAppStateSync(){
+    if(!currentUser)return;
+    if(syncTimer)clearTimeout(syncTimer);
+    syncTimer=setTimeout(syncAppState,650);
+  }
+  async function loadAppState(){
+    const childId=localStorage.getItem('tuli-cloud-child-id');
+    if(!currentUser||!childId)return;
+    const {data,error}=await client.from('child_app_state').select('state').eq('child_id',childId).maybeSingle();
+    if(error){console.error('TULI app state load error',error);return;}
+    if(data?.state&&window.tuliApplyFamilyState)window.tuliApplyFamilyState(data.state);
+    else await syncAppState();
   }
   async function loadFamilyProfile() {
     const {data,error}=await client.from('child_profiles')
@@ -222,6 +248,7 @@
         sound:c.sound_preference||'variavel',setupComplete:true
       };
       if(window.tuliApplyCloudProfile)window.tuliApplyCloudProfile(profile);
+      await loadAppState();
     } else if(window.tuliGetLocalProfile) {
       await syncChildProfile(window.tuliGetLocalProfile());
     }
@@ -267,6 +294,7 @@
     });
     window.TULI_AUTH={client,signOut};
     window.addEventListener('tuli:profile-saved',e=>syncChildProfile(e.detail));
+    window.addEventListener('tuli:app-state-changed',scheduleAppStateSync);
     client.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'){currentUser=session?.user||null;showRecovery();return;}
       if(event==='SIGNED_OUT'){currentUser=null;showLogin('Sua sessão foi encerrada.');return;}
