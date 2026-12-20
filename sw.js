@@ -1,4 +1,4 @@
-const CACHE_NAME = "tuli-demo-v17";
+const CACHE_NAME = "tuli-demo-v18";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./supabase-config.js", "./auth.js"];
 
 self.addEventListener("install", event => {
