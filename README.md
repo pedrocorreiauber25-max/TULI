@@ -25,3 +25,10 @@ A interface permite encerrar sessões locais, outras sessões ou todas as sessõ
 Não introduzir dados clínicos, relatórios, moradas, escola ou fotografias de crianças. Não utilizar dados reais de crianças durante os testes técnicos. Exportação e eliminação de conta, gestão avançada de dispositivos, MFA opcional, pagamentos, backups e revisão independente de segurança/privacidade ainda precisam de ser concluídos.
 
 A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete desenvolver fala e não substitui terapia ou acompanhamento profissional.
+
+
+### Novidade — jogo de classificação
+
+- Atividade infantil com 12 desafios de classificação por categorias (animais, alimentos, transportes, roupas, utensílios, móveis, frutas, higiene e brinquedos).
+- As opções aparecem em ordem variável, com repetição da instrução, tentativa sem punição e reforço positivo.
+- A participação é registada no contador geral de atividades; não é uma avaliação clínica ou diagnóstica.
