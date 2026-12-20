@@ -1,50 +1,38 @@
-# TULI — plano de segurança, contas e pagamentos
+# TULI — implementação, segurança e lançamento
 
-Este documento define o trabalho necessário antes de a TULI ser disponibilizada a famílias. Não significa que essas funcionalidades já estejam implementadas.
+## Estado real
+A versão publicada no GitHub Pages é uma PWA de demonstração em evolução. A primeira camada de autenticação familiar foi adicionada, mas a aplicação ainda não está pronta para uso comercial nem para receber dados reais de crianças.
 
-## Princípios obrigatórios
-- A conta é do adulto responsável; as crianças não têm credenciais próprias.
-- Recolher o mínimo de dados possível. Não pedir diagnóstico, relatórios clínicos, morada, escola ou fotografias na fase inicial.
-- O perfil da criança só deve guardar dados estritamente necessários e com consentimento parental verificável.
-- Cada família só pode consultar e alterar os seus próprios perfis e registos.
-- Não usar dados de crianças para publicidade, perfilagem comercial ou treino de modelos.
-- Disponibilizar exportação e eliminação de conta/dados, política de privacidade clara e contactos de apoio.
-- Não afirmar conformidade legal sem revisão especializada e testes.
+## Contas familiares
+- A conta pertence ao adulto responsável; a criança não recebe credenciais.
+- A mesma conta pode iniciar sessão em vários dispositivos.
+- O cliente usa apenas a chave pública/publicável do projeto TULI. Nunca colocar uma chave service_role no repositório.
+- A confirmação de e-mail, recuperação de palavra-passe e URLs de redirecionamento têm de ser configuradas e testadas no Supabase Auth.
+- A interface permite terminar a sessão local, encerrar as outras sessões e encerrar todas as sessões.
+- A lista de dispositivos individuais e a revogação por aparelho específico ainda exigem um serviço seguro de gestão de dispositivos.
+- A sincronização inicial do perfil infantil está ligada à tabela child_profiles; histórico completo, rotinas, cartões personalizados e registos diários ainda precisam de sincronização própria.
 
-## Arquitetura proposta
-- Aplicação: interface PWA durante a fase de protótipo; avaliar empacotamento nativo para Android/iOS antes das lojas.
-- Backend separado e exclusivo da TULI. Não reutilizar a base de dados de My Box in Love.
-- Autenticação de adultos com verificação de email e recuperação de conta.
-- Base de dados com Row Level Security (RLS) em todas as tabelas expostas.
-- Identidade do responsável obtida do token autenticado; nunca confiar num user_id enviado livremente pelo navegador.
-- Chaves secretas/service-role apenas no servidor, nunca no HTML, JavaScript público ou repositório.
-- Cópias de segurança, limites de utilização, registos de segurança e processo de resposta a incidentes antes do lançamento.
+## Dados e privacidade
+- RLS deve permanecer ativa em todas as tabelas expostas.
+- Cada família só pode consultar e alterar os seus próprios registos.
+- Os perfis infantis devem guardar apenas alcunha opcional, faixa etária e preferências funcionais não clínicas.
+- Não recolher diagnóstico, relatórios clínicos, morada, escola, fotografias ou dados de saúde nesta fase.
+- Não usar dados infantis para publicidade, perfilagem comercial ou treino de modelos.
+- Implementar exportação, eliminação de conta/dados, política de privacidade, termos e consentimento parental verificável antes do lançamento.
+- Não inserir dados reais de crianças durante testes técnicos.
 
-## Estrutura de dados inicial a avaliar
-- parent_accounts: identidade do adulto, ligada ao utilizador autenticado.
-- child_profiles: alcunha opcional, faixa etária e preferências não clínicas.
-- activity_progress: apenas progresso funcional mínimo, sem pontuações comparativas.
-- subscriptions: estado de acesso confirmado pelo servidor, origem da compra, validade e identificador de transação protegido.
+## Segurança antes de vender
+1. Testar registo e confirmação de e-mail.
+2. Testar recuperação e alteração de palavra-passe.
+3. Testar duas contas independentes e provar que não conseguem ler nem alterar os dados uma da outra.
+4. Testar acesso sem sessão e tentativas de manipular identificadores.
+5. Testar encerramento de sessões em vários dispositivos e documentar o tempo de expiração dos tokens.
+6. Rever limites de tentativas, política de palavra-passe, MFA opcional, registos e alertas.
+7. Rever backups, exportação, eliminação e resposta a incidentes.
+8. Fazer revisão de segurança e privacidade independente antes de aceitar dados reais.
 
-Cada tabela deverá ter RLS ativada e políticas de propriedade testadas com duas contas diferentes. Não criar políticas genéricas que permitam a qualquer utilizador autenticado ler todos os registos.
+## Conteúdo educativo
+A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete desenvolver fala e não substitui terapia ou acompanhamento profissional. As atividades devem ser revistas por profissionais qualificados e permitir comunicação por fala, gesto, toque, imagens ou cartões.
 
-## Pagamentos e subscrições
-- Android: Google Play Billing.
-- iOS: Apple StoreKit / compras dentro da aplicação, respeitando as regras das lojas.
-- A aplicação nunca decide sozinha que uma compra é válida.
-- Um endpoint seguro no servidor valida recibos/tokens com a loja e atualiza o direito de acesso.
-- Tratar renovação, cancelamento, expiração, reembolso, período de tolerância, recuperação de compras e mudança de dispositivo.
-- Não guardar dados de cartões bancários. O pagamento é processado pelas lojas.
-- Os preços indicativos anteriormente discutidos (€4,99/mês e €39,99/ano) são apenas uma hipótese comercial, ainda não configurada.
-
-## Testes obrigatórios
-1. Conta A não consegue ler nem alterar dados da conta B.
-2. Utilizador sem sessão não consegue aceder a dados privados.
-3. Utilizador não consegue tornar-se administrador alterando dados do perfil.
-4. Subscrição falsa, expirada ou reembolsada não desbloqueia a aplicação.
-5. Compra válida restaura acesso no mesmo dispositivo e noutro dispositivo.
-6. Eliminação de conta remove os dados pessoais associados, respeitando obrigações legais de retenção.
-7. Testes de acessibilidade, utilização por crianças, funcionamento offline e recuperação após perda de ligação.
-
-## Estado atual
-A versão presente continua a ser uma demonstração estática. Não tem autenticação, backend, sincronização, encriptação de dados de perfil, pagamentos ou recuperação de conta. Não usar dados reais de crianças nesta fase.
+## Comercialização
+Site, domínio, páginas sociais, preços, pagamentos e publicação nas lojas serão preparados depois dos testes técnicos, revisão de privacidade e validação dos conteúdos. Não ativar pagamentos reais nesta fase.
