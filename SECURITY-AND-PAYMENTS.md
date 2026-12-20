@@ -7,7 +7,7 @@ A versão publicada no GitHub Pages é uma PWA de demonstração em evolução. 
 - A conta pertence ao adulto responsável; a criança não recebe credenciais.
 - A mesma conta pode iniciar sessão em vários dispositivos.
 - O cliente usa apenas a chave pública/publicável do projeto TULI. Nunca colocar uma chave service_role no repositório.
-- A confirmação de e-mail, recuperação de palavra-passe e URLs de redirecionamento têm de ser configuradas e testadas no Supabase Auth.
+- A confirmação de e-mail, recuperação de senha e URLs de redirecionamento têm de ser configuradas e testadas no Supabase Auth.
 - A interface permite terminar a sessão local, encerrar as outras sessões e encerrar todas as sessões.
 - A lista de dispositivos individuais e a revogação por aparelho específico ainda exigem um serviço seguro de gestão de dispositivos.
 - O perfil infantil é sincronizado em child_profiles. Rotinas visuais, cartões personalizados, frases favoritas e contador de atividades são sincronizados em child_app_state. Os registos diários livres continuam apenas no dispositivo e não são enviados para a nuvem nesta fase.
@@ -23,11 +23,11 @@ A versão publicada no GitHub Pages é uma PWA de demonstração em evolução. 
 
 ## Segurança antes de vender
 1. Testar registo e confirmação de e-mail.
-2. Testar recuperação e alteração de palavra-passe.
+2. Testar recuperação e alteração de senha.
 3. Testar duas contas independentes e provar que não conseguem ler nem alterar os dados uma da outra.
 4. Testar acesso sem sessão e tentativas de manipular identificadores.
 5. Testar encerramento de sessões em vários dispositivos e documentar o tempo de expiração dos tokens.
-6. Rever limites de tentativas, política de palavra-passe, MFA opcional, registos e alertas.
+6. Rever limites de tentativas, política de senha, MFA opcional, registos e alertas.
 7. Rever backups, exportação, eliminação e resposta a incidentes.
 8. Fazer revisão de segurança e privacidade independente antes de aceitar dados reais.
 
