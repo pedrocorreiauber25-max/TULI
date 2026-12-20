@@ -36,3 +36,10 @@ A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete de
 
 ## Comercialização
 Site, domínio, páginas sociais, preços, pagamentos e publicação nas lojas serão preparados depois dos testes técnicos, revisão de privacidade e validação dos conteúdos. Não ativar pagamentos reais nesta fase.
+
+
+## Verificação técnica adicional — 20/12/2026
+- Confirmado que as seis tabelas públicas existentes têm RLS ativa.
+- As políticas consultadas exigem autenticação e restringem os registos ao utilizador responsável e aos perfis infantis que lhe pertencem; as políticas de alteração também validam o proprietário no `WITH CHECK`.
+- A verificação de segurança do Supabase continua a assinalar **proteção contra senhas comprometidas desativada**. Deve ser ativada nas definições de autenticação antes de abrir o registo ao público.
+- A revisão das políticas não substitui o teste prático com duas contas independentes. Esse teste continua obrigatório antes de guardar dados reais.
