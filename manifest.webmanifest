@@ -1,8 +1,8 @@
 {
   "name": "TULI — Descobrir, brincar e crescer",
   "short_name": "TULI",
-  "description": "Uma aplicação de apoio à comunicação, aprendizagem, emoções e autonomia.",
-  "lang": "pt-PT",
+  "description": "Aplicativo de apoio à comunicação, aprendizagem, emoções e autonomia.",
+  "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
