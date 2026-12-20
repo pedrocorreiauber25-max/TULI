@@ -197,7 +197,12 @@
     let query;
     if(existingId) query=client.from('child_profiles').update(row).eq('id',existingId).eq('parent_id',currentUser.id).select('id').maybeSingle();
     else query=client.from('child_profiles').insert(row).select('id').single();
-    const {data,error}=await query;
+    let {data,error}=await query;
+    if(error){console.error('TULI profile sync error',error);return;}
+    if(existingId&&!data){
+      const retry=await client.from('child_profiles').insert(row).select('id').single();
+      data=retry.data;error=retry.error;
+    }
     if(error){console.error('TULI profile sync error',error);return;}
     if(data?.id)localStorage.setItem('tuli-cloud-child-id',data.id);
   }
