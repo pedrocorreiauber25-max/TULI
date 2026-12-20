@@ -1,30 +1,25 @@
 # TULI — Descobrir, brincar e crescer
 
-Demonstração de uma aplicação web progressiva (PWA), em português de Portugal, pensada para apoiar comunicação, expressão de emoções, aprendizagem, rotinas e bem-estar.
+Aplicação web progressiva em português do Brasil, destinada a apoiar comunicação, aprendizagem, emoções, rotinas, autonomia e brincadeira de crianças de 2 a 6 anos.
 
-## Funcionalidades da demonstração atual
+## Funcionalidades atualmente disponíveis
+- Cartões de comunicação e construção de mensagens.
+- Emoções, escolhas e sugestões de apoio.
+- Exploração de cores, formas, números, letras e memória.
+- Rotinas visuais personalizáveis.
+- Pausas e sugestões de conforto.
+- Preferências de acessibilidade.
+- Perfil infantil com preferências de linguagem, comunicação e som.
+- Primeira integração de conta familiar Supabase: cadastro, login, recuperação de senha, sessão persistente, sair deste dispositivo, encerrar outras sessões e encerrar todas as sessões.
+- Sincronização inicial do perfil infantil com a base de dados da família.
 
-- Comunicação por categorias: necessidades, pedidos, sentimentos, pessoas, lugares e atividades.
-- Construção de mensagens através da seleção de vários cartões, leitura opcional em voz alta e frases favoritas.
-- Criação local de cartões personalizados.
-- Emoções e sugestões de apoio escolhidas pela criança.
-- Atividades de exploração de cores, formas, números e letras.
-- Jogo de memória com pares.
-- Rotina visual com passos concluídos e possibilidade de acrescentar passos.
-- Sugestões de pausa e conforto sensorial.
-- Perfil demonstrativo dos pais e resumo de utilização guardados localmente.
-- Interface adaptável a telemóveis e tablets e cache offline básica.
-- Renderização protegida de texto introduzido pelo utilizador, para reduzir o risco de injeção de HTML/script.
-- Atualização da cache para obter a versão mais recente da aplicação quando existe ligação.
+## Segurança e limitações
+Esta versão está em implementação e **não está pronta para uso comercial**. A chave presente em `supabase-config.js` é uma chave publicável; nunca inserir chaves service_role ou segredos no navegador ou no GitHub.
 
-## Como experimentar
+As regras RLS da base de dados limitam os registos ao utilizador autenticado. Ainda é obrigatório testar com duas contas independentes, testar os fluxos de confirmação/recuperação de e-mail, configurar os URLs permitidos no Supabase Auth e validar a sincronização em vários dispositivos.
 
-Publicar o repositório com GitHub Pages e abrir o endereço num navegador compatível. A instalação no ecrã inicial depende do navegador e do dispositivo.
+A interface permite encerrar sessões locais, outras sessões ou todas as sessões. Ainda não existe uma lista de dispositivos individuais nem revogação seletiva por aparelho.
 
-## Limitações importantes
+Não introduzir dados clínicos, relatórios, moradas, escola ou fotografias de crianças. Não utilizar dados reais de crianças durante os testes técnicos. Exportação e eliminação de conta, gestão avançada de dispositivos, MFA opcional, pagamentos, backups e revisão independente de segurança/privacidade ainda precisam de ser concluídos.
 
-Esta é uma versão de demonstração, não uma aplicação comercial pronta. Os dados ficam apenas no dispositivo e não existe autenticação, controlo de acesso parental, encriptação de dados de perfil, sincronização, cópias de segurança, backend, pagamentos ou recuperação de conta. A correção de apresentação de texto não substitui uma auditoria de segurança. A contagem de atividades é demonstrativa e não representa uma avaliação do desenvolvimento da criança.
-
-Não introduzir dados pessoais sensíveis nem informação clínica. Antes de qualquer lançamento público, é necessário implementar backend próprio, contas de adultos, permissões por família, políticas de acesso por linha, validação de subscrições no servidor, cópias de segurança, testes de segurança e acessibilidade, validar conteúdos com profissionais qualificados e cumprir os requisitos legais e das lojas. O plano está em `SECURITY-AND-PAYMENTS.md`.
-
-A TULI é uma ferramenta educativa e de apoio; não é um instrumento de diagnóstico ou tratamento e não substitui acompanhamento profissional.
+A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete desenvolver fala e não substitui terapia ou acompanhamento profissional.
