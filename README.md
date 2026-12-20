@@ -46,3 +46,10 @@ A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete de
 - Três níveis de dificuldade: 3, 5 ou 8 pares.
 - Número de tentativas e pares encontrados apresentados durante a atividade.
 - Cartas com identificação acessível e feedback positivo; a dificuldade pode ser ajustada ao conforto da criança.
+
+
+### Desafios de resolução de problemas
+
+- 12 situações cotidianas ilustradas: chuva, sede, higiene, frio, desenho, organização, descanso, cuidado com plantas, leitura, refeições e segurança na rua.
+- Escolhas embaralhadas, repetição de instruções, feedback positivo e possibilidade de tentar novamente.
+- O conteúdo deve ser acompanhado por um adulto e não substitui orientação de segurança ou supervisão.
