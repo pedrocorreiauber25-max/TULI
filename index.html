@@ -1,138 +1,108 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#e9f5ef">
-  <meta name="description" content="TULI — Descobrir, brincar e crescer. Uma aplicação de apoio à comunicação, aprendizagem e autonomia.">
-  <title>TULI — Descobrir, brincar e crescer</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E🌱%3C/text%3E%3C/svg%3E">
-  <style>
-    :root{--mint:#dff2e8;--mint2:#bfe4d2;--teal:#397e76;--peach:#ffe2d4;--yellow:#fff1bf;--lilac:#ece4fa;--cream:#fffdf7;--ink:#29433e;--muted:#6d827c;--white:#fff;--shadow:0 10px 30px #315d4a12}
-    *{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f5faf6 0%,#fffaf5 100%);color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}
-    button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #6aa99a;outline-offset:3px}
-    .app{max-width:1120px;margin:auto;padding:18px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 20px}
-    .brand{display:flex;align-items:center;gap:12px}.logo{width:54px;height:54px;border-radius:20px;background:var(--mint);display:grid;place-items:center;font-size:30px;box-shadow:var(--shadow)}
-    .brand h1{font-size:25px;letter-spacing:1.5px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:13px}
-    .pill{border:0;border-radius:999px;background:#fff;padding:10px 14px;color:var(--teal);font-weight:800;box-shadow:var(--shadow)}
-    .hero{background:linear-gradient(120deg,#e1f3e9,#fff0e5 72%,#f0eafa);border-radius:30px;padding:24px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:16px;box-shadow:var(--shadow);overflow:hidden}
-    .eyebrow{font-size:12px;letter-spacing:1.4px;font-weight:900;color:var(--teal);text-transform:uppercase}.hero h2{font-size:clamp(27px,5vw,43px);line-height:1.08;margin:9px 0 10px}.hero p{color:#5d746d;line-height:1.55;margin:0 0 18px;max-width:560px}
-    .mascot{font-size:clamp(86px,16vw,145px);text-align:center;filter:drop-shadow(0 10px 8px #648c7120);animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-7px)}}
-    .primary{border:0;border-radius:18px;background:var(--teal);color:white;padding:14px 22px;font-weight:900;box-shadow:0 7px 16px #397e7630}.primary:active,.tile:active,.card:active{transform:scale(.98)}
-    .section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 2px 13px;gap:10px}.section-head h3{margin:0;font-size:21px}.section-head small{color:var(--muted)}
-    .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile{border:0;text-align:left;min-height:142px;border-radius:24px;padding:18px;background:white;box-shadow:var(--shadow);color:var(--ink);transition:transform .15s}
-    .tile .emoji{font-size:34px;display:block;margin-bottom:10px}.tile strong{display:block;font-size:17px}.tile span:last-child{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
-    .tile.mint{background:#e5f4eb}.tile.peach{background:#fff0e8}.tile.yellow{background:#fff6d8}.tile.lilac{background:#f0eafa}.tile.blue{background:#e7f2f8}.tile.cream{background:#fffdf3}
-    .notice{margin-top:22px;padding:16px 18px;border-radius:20px;background:#fff;border:1px solid #e8eee8;color:var(--muted);font-size:13px;line-height:1.5}
-    .view{display:none}.view.active{display:block}.back{border:0;background:#fff;border-radius:14px;padding:10px 14px;color:var(--teal);font-weight:800;margin:4px 0 18px;box-shadow:var(--shadow)}
-    .view h2{font-size:29px;margin:4px 0 7px}.intro{color:var(--muted);line-height:1.5;margin:0 0 20px}
-    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}.card{border:0;border-radius:23px;background:white;box-shadow:var(--shadow);padding:17px 12px;min-height:150px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.card .big{font-size:46px}.card strong{font-size:17px}.card small{color:var(--muted)}
-    .result{padding:15px 18px;background:var(--mint);border-radius:18px;margin:16px 0;color:var(--ink);min-height:52px}
-    .routine{display:flex;gap:12px;align-items:center;background:white;border-radius:18px;padding:13px;margin:9px 0;box-shadow:var(--shadow)}.routine .num{background:var(--yellow);border-radius:13px;padding:10px 13px;font-weight:900}.routine input{width:20px;height:20px;accent-color:var(--teal);margin-left:auto}
-    .parentbox{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow);margin:12px 0}.parentbox label{font-weight:800;display:block;margin:10px 0 6px}.parentbox input,.parentbox textarea{width:100%;padding:12px;border:1px solid #dce8df;border-radius:12px;background:#fffefa;color:var(--ink)}.parentbox textarea{min-height:80px;resize:vertical}
-    .bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid #e8eee8;padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;z-index:5}
-    .bottom button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:800;padding:7px 12px;border-radius:14px}.bottom button span{display:block;font-size:20px;margin-bottom:2px}.bottom button.active{background:var(--mint);color:var(--teal)}
-    .smallprint{font-size:12px;color:var(--muted);line-height:1.5}.hide{display:none!important}
-    @media(max-width:650px){.app{padding:12px 13px 100px}.hero{grid-template-columns:1fr .45fr;padding:20px 17px;border-radius:25px}.hero p{font-size:14px}.mascot{font-size:83px}.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:132px;padding:15px}.tile strong{font-size:15px}.brand h1{font-size:22px}.pill{padding:9px 11px;font-size:12px}}
-    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  </style>
-</head>
-<body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="logo" aria-hidden="true">🌱</div><div><h1>TULI</h1><p>Descobrir, brincar e crescer.</p></div></div>
-    <button class="pill" id="soundToggle" aria-pressed="true">🔊 Voz ligada</button>
-  </header>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9f5ef"><meta name="description" content="TULI — Descobrir, brincar e crescer. Comunicação, aprendizagem, emoções e autonomia.">
+<title>TULI — Descobrir, brincar e crescer</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<style>
+:root{--mint:#e1f3e9;--mint2:#c8e9d8;--teal:#34796e;--peach:#fff0e7;--yellow:#fff5d5;--lilac:#f0eafa;--blue:#e8f3fa;--cream:#fffdf6;--ink:#29443e;--muted:#6d827c;--line:#e4ece6;--shadow:0 8px 26px #315d4a12}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f5faf6,#fffaf5);color:var(--ink);font-family:Nunito,"Trebuchet MS",system-ui,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6aa99a;outline-offset:3px}
+.app{max-width:1120px;margin:auto;padding:14px 15px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 2px 17px}.brand{display:flex;align-items:center;gap:11px}.logo{width:50px;height:50px;border-radius:18px;background:var(--mint);display:grid;place-items:center;font-size:28px}.brand h1{font-size:23px;letter-spacing:1.5px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill,.secondary{border:1px solid var(--line);border-radius:999px;background:#fff;padding:10px 14px;color:var(--teal);font-weight:800;box-shadow:var(--shadow)}.hero{background:linear-gradient(120deg,#e1f3e9,#fff0e5 72%,#f0eafa);border-radius:28px;padding:22px;display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:14px;box-shadow:var(--shadow)}.eyebrow{font-size:11px;letter-spacing:1.3px;font-weight:900;color:var(--teal);text-transform:uppercase}.hero h2{font-size:clamp(26px,5vw,40px);line-height:1.08;margin:8px 0}.hero p{color:#5d746d;line-height:1.5;margin:0 0 15px}.mascot{text-align:center;font-size:clamp(80px,15vw,130px)}.primary{border:0;border-radius:16px;background:var(--teal);color:white;padding:13px 19px;font-weight:900;box-shadow:0 7px 16px #397e7630}.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 2px 12px;gap:10px}.section-head h3{margin:0;font-size:20px}.section-head small,.muted{color:var(--muted)}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tile{border:0;text-align:left;min-height:130px;border-radius:22px;padding:16px;background:#fff;box-shadow:var(--shadow);color:var(--ink)}.tile .emoji{font-size:32px;display:block;margin-bottom:8px}.tile strong{display:block;font-size:16px}.tile span:last-child{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}.mint{background:#e5f4eb}.peach{background:#fff0e8}.yellow{background:#fff6d8}.lilac{background:#f0eafa}.blue{background:#e7f2f8}.cream{background:#fffdf3}.notice,.panel{margin-top:16px;padding:16px 18px;border-radius:19px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.5}.view{display:none}.view.active{display:block}.back{border:0;background:#fff;border-radius:13px;padding:9px 13px;color:var(--teal);font-weight:800;margin:3px 0 15px;box-shadow:var(--shadow)}.view h2{font-size:27px;margin:4px 0 6px}.intro{color:var(--muted);line-height:1.5;margin:0 0 17px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:11px}.card{border:0;border-radius:20px;background:#fff;box-shadow:var(--shadow);padding:14px 10px;min-height:128px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.card .big{font-size:42px}.card strong{font-size:15px;text-align:center}.card small{color:var(--muted)}.result{padding:14px 16px;background:var(--mint);border-radius:16px;margin:14px 0;color:var(--ink);min-height:48px;line-height:1.45}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button,.chip{border:1px solid var(--line);background:#fff;color:var(--teal);padding:9px 12px;border-radius:999px;font-weight:800}.toolbar button.active{background:var(--mint2)}.routine{display:flex;gap:10px;align-items:center;background:white;border-radius:16px;padding:12px;margin:8px 0;box-shadow:var(--shadow)}.routine .num{background:var(--yellow);border-radius:11px;padding:8px 11px;font-weight:900}.routine input{width:20px;height:20px;accent-color:var(--teal);margin-left:auto}.field{width:100%;padding:11px 12px;border:1px solid #dce8df;border-radius:12px;background:#fffefa;color:var(--ink);margin:5px 0 10px}.fieldlabel{font-weight:800;display:block;margin:8px 0 3px}.parentbox{background:#fff;border-radius:20px;padding:16px;box-shadow:var(--shadow);margin:12px 0}.parentbox h3{margin:0 0 8px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:13px;border-radius:16px;background:var(--mint);text-align:center}.stat strong{font-size:24px;display:block}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:5px;z-index:5}.bottom button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:800;padding:6px 9px;border-radius:13px}.bottom button span{display:block;font-size:19px;margin-bottom:1px}.bottom button.active{background:var(--mint);color:var(--teal)}.smallprint{font-size:11px;color:var(--muted);line-height:1.5}.hide{display:none!important}.big-choice{font-size:30px;padding:16px;border-radius:16px;background:#fff;border:2px solid var(--line);min-width:60px}.progress{height:10px;background:#edf2ee;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:#76b99a;width:0}.sentence{font-size:20px;font-weight:900;min-height:52px;padding:12px;background:var(--mint);border-radius:14px;margin:12px 0}
+@media(max-width:650px){.app{padding:10px 12px 95px}.hero{grid-template-columns:1fr .35fr;padding:18px 15px}.hero p{font-size:13px}.mascot{font-size:72px}.tiles{grid-template-columns:repeat(2,1fr);gap:9px}.tile{min-height:122px;padding:13px}.tile strong{font-size:14px}.brand h1{font-size:21px}.bottom{gap:1px}.bottom button{padding:6px 7px;font-size:10px}.bottom button span{font-size:18px}.grid2{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">🌱</div><div><h1>TULI</h1><p>Descobrir, brincar e crescer.</p></div></div><button class="pill" id="soundToggle" aria-pressed="true">🔊 Voz ligada</button></header>
+<main>
+<section id="home" class="view active"><div class="hero"><div><div class="eyebrow">Um mundo ao teu ritmo</div><h2>Olá! Vamos descobrir juntos?</h2><p>Um espaço tranquilo para comunicar, brincar, aprender e ganhar confiança, sempre ao teu ritmo.</p><button class="primary" onclick="showView('communication')">Vamos começar</button></div><div class="mascot" role="img" aria-label="Mascote provisória da TULI">🌱</div></div>
+<div class="section-head"><h3>O que vamos explorar?</h3><small>Escolhe uma atividade</small></div>
+<div class="tiles">
+<button class="tile mint" onclick="showView('communication')"><span class="emoji">💬</span><strong>Comunicação</strong><span>Expressar necessidades e escolhas</span></button>
+<button class="tile peach" onclick="showView('emotions')"><span class="emoji">💗</span><strong>Emoções</strong><span>Reconhecer e expressar sentimentos</span></button>
+<button class="tile yellow" onclick="showView('learning')"><span class="emoji">🧩</span><strong>Aprendizagem</strong><span>Jogos de cores, formas e números</span></button>
+<button class="tile lilac" onclick="showView('routines')"><span class="emoji">🗓️</span><strong>Rotinas</strong><span>Organizar o dia passo a passo</span></button>
+<button class="tile blue" onclick="showView('calm')"><span class="emoji">🌤️</span><strong>Bem-estar</strong><span>Pausas e estratégias tranquilas</span></button>
+<button class="tile cream" onclick="showView('parents')"><span class="emoji">👨‍👩‍👧</span><strong>Área dos pais</strong><span>Personalização e acompanhamento</span></button>
+</div><div class="notice">🌿 <strong>Cada criança tem o seu ritmo.</strong> Não há competição nem obrigação de falar. A criança pode participar falando, apontando, escolhendo ou apenas observando.</div>
+<div class="section-head"><h3>O nosso pequeno progresso</h3></div><div class="panel"><div class="grid2"><div class="stat"><strong id="homeActivities">0</strong><span>atividades exploradas</span></div><div class="stat"><strong id="homeRoutine">0/8</strong><span>passos da rotina</span></div></div></div></section>
 
-  <main>
-    <section id="home" class="view active">
-      <div class="hero">
-        <div><div class="eyebrow">Um mundo ao teu ritmo</div><h2>Olá! Vamos descobrir juntos?</h2><p>Um espaço tranquilo para comunicar, brincar, aprender e ganhar confiança, sempre ao teu ritmo.</p><button class="primary" onclick="showView('communication')">Vamos começar</button></div>
-        <div class="mascot" role="img" aria-label="Mascote Tuli, uma pequena criatura verde e sorridente">🪴</div>
-      </div>
-      <div class="section-head"><h3>O que vamos explorar?</h3><small>Escolhe uma atividade</small></div>
-      <div class="tiles">
-        <button class="tile mint" onclick="showView('communication')"><span class="emoji">💬</span><strong>Comunicação</strong><span>Imagens para dizer o que quero</span></button>
-        <button class="tile peach" onclick="showView('emotions')"><span class="emoji">💗</span><strong>Emoções</strong><span>Reconhecer e expressar sentimentos</span></button>
-        <button class="tile yellow" onclick="showView('learning')"><span class="emoji">🧩</span><strong>Aprendizagem</strong><span>Brincar com cores e formas</span></button>
-        <button class="tile lilac" onclick="showView('routines')"><span class="emoji">🗓️</span><strong>Rotinas</strong><span>Ver o que acontece a seguir</span></button>
-        <button class="tile blue" onclick="showView('calm')"><span class="emoji">🌤️</span><strong>Relaxamento</strong><span>Momentos de pausa tranquila</span></button>
-        <button class="tile cream" onclick="showView('parents')"><span class="emoji">👨‍👩‍👧</span><strong>Área dos pais</strong><span>Personalizar e acompanhar</span></button>
-      </div>
-      <div class="notice">🌿 <strong>Cada criança tem o seu ritmo.</strong> Na TULI não há pressa, competição ou respostas erradas. A criança pode participar falando, apontando, escolhendo ou apenas observando.</div>
-    </section>
+<section id="communication" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>💬 Quero comunicar</h2><p class="intro">Escolhe cartões para expressar o que queres, sentes ou precisas. Podes juntar cartões para construir uma mensagem.</p>
+<div class="toolbar" id="commFilters"></div><div class="cards" id="commCards"></div><div class="sentence" id="sentence">A tua mensagem vai aparecer aqui.</div><div class="toolbar"><button onclick="speakSentence()">🔊 Ouvir mensagem</button><button onclick="clearSentence()">Limpar mensagem</button><button onclick="saveFavoriteSentence()">♡ Guardar frase</button></div>
+<div class="parentbox"><h3>Cartão personalizado</h3><p class="smallprint">Cria uma palavra ou mensagem simples para esta demonstração.</p><input class="field" id="customSymbol" placeholder="Símbolo ou emoji (ex.: 🎧)"><input class="field" id="customWord" placeholder="Texto do cartão"><button class="primary" onclick="addCustomCard()">Adicionar cartão</button><div id="customNotice" class="smallprint"></div></div>
+<div class="parentbox"><h3>Frases guardadas</h3><div id="favoriteSentences" class="toolbar"></div></div></section>
 
-    <section id="communication" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>💬 Quero comunicar</h2><p class="intro">Escolhe uma imagem para mostrar o que precisas. Também podes ouvir a palavra, se quiseres.</p>
-      <div class="cards" id="commCards"></div><div class="result" id="commResult" aria-live="polite">Escolhe um cartão.</div>
-    </section>
+<section id="emotions" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>💗 Como me sinto?</h2><p class="intro">Todas as emoções são válidas. Escolhe uma opção, sem respostas certas ou erradas.</p><div class="cards" id="emotionCards"></div><div class="result" id="emotionResult" aria-live="polite">Podes escolher como te sentes.</div><div class="parentbox"><h3>O que me pode ajudar?</h3><div class="cards" id="supportCards"></div><p class="smallprint">As estratégias são sugestões gerais. A criança pode não querer nenhuma delas.</p></div></section>
 
-    <section id="emotions" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>💗 Como me sinto?</h2><p class="intro">Todas as emoções são importantes. Podes escolher a que está mais perto de ti neste momento.</p>
-      <div class="cards" id="emotionCards"></div><div class="result" id="emotionResult" aria-live="polite">Não há emoções certas ou erradas.</div>
-    </section>
+<section id="learning" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>🧩 Aprender a brincar</h2><p class="intro">Pequenas atividades que podem ser repetidas ao ritmo da criança.</p><div class="toolbar" id="gameTabs"><button class="active" onclick="showGame('colors',this)">Cores</button><button onclick="showGame('shapes',this)">Formas</button><button onclick="showGame('numbers',this)">Números</button><button onclick="showGame('letters',this)">Letras</button><button onclick="showGame('match',this)">Memória</button></div>
+<div id="game-colors"><h3>Descobre as cores</h3><div class="cards" id="colorCards"></div><div class="result" id="learnResult">Escolhe uma cor para a explorar.</div></div>
+<div id="game-shapes" class="hide"><h3>Conhece as formas</h3><div class="cards" id="shapeCards"></div><div class="result" id="shapeResult">Escolhe uma forma.</div></div>
+<div id="game-numbers" class="hide"><h3>Vamos contar</h3><div class="cards" id="numberCards"></div><div class="result" id="numberResult">Escolhe um número.</div></div>
+<div id="game-letters" class="hide"><h3>Explora as letras</h3><div class="cards" id="letterCards"></div><div class="result" id="letterResult">Escolhe uma letra.</div></div>
+<div id="game-match" class="hide"><h3>Encontra os pares</h3><p class="smallprint">Toca em duas cartas de cada vez para encontrar os pares iguais.</p><div class="cards" id="memoryCards"></div><div class="result" id="memoryResult">Pares encontrados: 0</div><button class="pill" onclick="startMemory()">↻ Novo jogo</button></div>
+</section>
 
-    <section id="learning" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>🧩 Vamos aprender</h2><p class="intro">Uma pequena brincadeira de cada vez. Toca numa cor para a descobrir.</p>
-      <div class="cards" id="colorCards"></div><div class="result" id="learnResult" aria-live="polite">Que cor queres explorar?</div>
-    </section>
+<section id="routines" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>🗓️ A minha rotina</h2><p class="intro">Uma sequência visual ajuda a antecipar o que vem a seguir. Podes adaptar os passos.</p><div class="progress"><span id="routineBar"></span></div><div class="result" id="routineResult">0 passos concluídos.</div><div id="routineList"></div><div class="toolbar"><button onclick="resetRoutine()">↻ Recomeçar</button><button onclick="addRoutineStep()">＋ Adicionar passo</button><button onclick="clearRoutine()">Limpar conclusão</button></div>
+<div class="parentbox"><h3>Adicionar um passo à rotina</h3><input class="field" id="routineEmoji" placeholder="Emoji (ex.: 🎒)"><input class="field" id="routineText" placeholder="Nome do passo"><button class="primary" onclick="saveRoutineStep()">Guardar passo</button></div></section>
 
-    <section id="routines" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>🗓️ A minha rotina</h2><p class="intro">Ver os passos pode ajudar a perceber o que já aconteceu e o que vem a seguir.</p>
-      <div id="routineList"></div><div class="result" id="routineResult" aria-live="polite">Podes assinalar cada passo quando estiver concluído.</div>
-      <button class="pill" onclick="resetRoutine()">↻ Recomeçar rotina</button>
-    </section>
+<section id="calm" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>🌤️ Um momento tranquilo</h2><p class="intro">Escolhe uma ideia de pausa. Não precisas de seguir instruções nem de fechar os olhos.</p><div class="cards" id="calmCards"></div><div class="result" id="calmResult">Podes escolher o que te faz sentir confortável.</div><div class="parentbox"><h3>O meu espaço de conforto</h3><p class="smallprint">Ideias para conversar com a criança e preparar um espaço seguro e confortável.</p><div class="cards" id="comfortCards"></div></div></section>
 
-    <section id="calm" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>🌤️ Um momento tranquilo</h2><p class="intro">Se te fizer bem, faz uma pausa. Não precisas de seguir instruções nem de fechar os olhos.</p>
-      <div class="parentbox" style="text-align:center;background:linear-gradient(145deg,#e4f3eb,#f0eafa)">
-        <div id="calmEmoji" style="font-size:78px;margin:12px">☁️</div><h3 id="calmTitle">Está tudo bem fazer uma pausa.</h3><p id="calmText">Podes ficar aqui um bocadinho, olhar à tua volta ou pedir ajuda a alguém em quem confias.</p>
-        <button class="primary" onclick="calmNext()">Outra ideia tranquila</button>
-      </div>
-      <p class="smallprint">Esta área apresenta sugestões suaves e não substitui apoio individual. Se uma atividade causar desconforto, interrompe-a.</p>
-    </section>
-
-    <section id="parents" class="view">
-      <button class="back" onclick="showView('home')">← Início</button><h2>👨‍👩‍👧 Área dos pais</h2><p class="intro">Personaliza a experiência da criança. Nesta versão de demonstração, os dados ficam guardados apenas neste dispositivo.</p>
-      <div class="parentbox"><h3>Perfil da criança</h3><label for="childName">Nome ou alcunha</label><input id="childName" placeholder="Como gostas de chamar à criança"><label for="childInterests">Interesses e coisas de que gosta</label><textarea id="childInterests" placeholder="Ex.: animais, música, comboios..."></textarea><button class="primary" style="margin-top:12px" onclick="saveProfile()">Guardar perfil</button><div class="result" id="profileResult" aria-live="polite">Ainda não foi guardado nenhum perfil.</div></div>
-      <div class="parentbox"><h3>O progresso desta sessão</h3><p id="progressText">Ainda não foram escolhidas atividades.</p><button class="pill" onclick="clearProgress()">Limpar registo deste dispositivo</button></div>
-      <p class="smallprint"><strong>Privacidade:</strong> não introduzas dados sensíveis nesta versão de demonstração. Ainda não existe conta, sincronização ou proteção de dados em servidor.</p>
-    </section>
-  </main>
-</div>
-
-<nav class="bottom" aria-label="Navegação principal">
-  <button class="active" data-view="home" onclick="showView('home')"><span>🏡</span>Início</button>
-  <button data-view="communication" onclick="showView('communication')"><span>💬</span>Comunicar</button>
-  <button data-view="emotions" onclick="showView('emotions')"><span>💗</span>Emoções</button>
-  <button data-view="routines" onclick="showView('routines')"><span>🗓️</span>Rotinas</button>
-  <button data-view="parents" onclick="showView('parents')"><span>👨‍👩‍👧</span>Pais</button>
-</nav>
-
+<section id="parents" class="view"><button class="back" onclick="showView('home')">← Início</button><h2>👨‍👩‍👧 Área dos pais</h2><p class="intro">Personaliza esta demonstração e acompanha as atividades exploradas neste dispositivo.</p>
+<div class="parentbox"><h3>Perfil da criança</h3><label class="fieldlabel" for="childName">Nome ou alcunha</label><input class="field" id="childName" placeholder="Como gostas de chamar à criança"><label class="fieldlabel" for="childAge">Faixa etária</label><select class="field" id="childAge"><option value="">Selecionar</option><option>2–3 anos</option><option>4–5 anos</option><option>6 anos</option></select><label class="fieldlabel" for="childInterests">Interesses e coisas de que gosta</label><textarea class="field" id="childInterests" rows="3" placeholder="Ex.: música, comboios, água..."></textarea><label class="fieldlabel" for="childNotes">Preferências de utilização (sem dados clínicos)</label><textarea class="field" id="childNotes" rows="3" placeholder="Ex.: prefere sons baixos, gosta de pausas..."></textarea><button class="primary" onclick="saveProfile()">Guardar perfil</button><div class="result" id="profileResult">Perfil ainda não guardado.</div></div>
+<div class="parentbox"><h3>Resumo de utilização</h3><div class="grid2"><div class="stat"><strong id="parentActivities">0</strong><span>atividades</span></div><div class="stat"><strong id="parentPairs">0</strong><span>pares encontrados</span></div></div><p id="progressText" class="smallprint">Ainda não foram exploradas atividades.</p><button class="pill" onclick="clearProgress()">Limpar registo local</button></div>
+<div class="parentbox"><h3>Frases favoritas</h3><div id="parentFavorites" class="toolbar"></div></div>
+<div class="notice"><strong>Importante:</strong> esta versão continua a ser uma demonstração. Os dados ficam apenas neste dispositivo, sem conta, encriptação, sincronização ou cópia de segurança. Não introduzas dados pessoais sensíveis nem informação clínica.</div></section>
+</main></div>
+<nav class="bottom" aria-label="Navegação principal"><button class="active" data-view="home" onclick="showView('home')"><span>🏡</span>Início</button><button data-view="communication" onclick="showView('communication')"><span>💬</span>Comunicar</button><button data-view="emotions" onclick="showView('emotions')"><span>💗</span>Emoções</button><button data-view="learning" onclick="showView('learning')"><span>🧩</span>Aprender</button><button data-view="parents" onclick="showView('parents')"><span>👨‍👩‍👧</span>Pais</button></nav>
 <script>
-const $=id=>document.getElementById(id);
-let voiceOn=true, chosen=0, completed=new Set(), activityCount=0;
-const communication=[['🥤','Quero beber'],['🍎','Quero comer'],['🚽','Casa de banho'],['🧸','Quero brincar'],['🤗','Quero ajuda'],['🛑','Quero parar'],['🏠','Quero ir para casa'],['❤️','Gosto disto']];
-const emotions=[['😊','Feliz'],['😢','Triste'],['😠','Zangado/a'],['😟','Preocupado/a'],['😴','Cansado/a'],['😌','Tranquilo/a'],['🤩','Entusiasmado/a'],['🤔','Não sei']];
-const colors=[['🔴','Vermelho'],['🟡','Amarelo'],['🔵','Azul'],['🟢','Verde'],['🟣','Roxo'],['🟠','Laranja']];
-const routine=[['🌞','Acordar'],['🪥','Lavar os dentes'],['🥣','Tomar o pequeno-almoço'],['👕','Vestir'],['🎒','Preparar para sair'],['🍽️','Almoçar'],['🧸','Brincar'],['🌙','Preparar para dormir']];
-function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';u.rate=.88;window.speechSynthesis.speak(u)}
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='parents')refreshProgress()}
-function makeCards(target,items,kind){$(target).innerHTML=items.map((it,i)=>'<button class="card" data-index="'+i+'"><span class="big">'+it[0]+'</span><strong>'+it[1]+'</strong></button>').join('');$(target).querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{activityCount++;if(kind==='comm'){$('commResult').textContent='Quero: '+items[i][1];speak(items[i][1])}if(kind==='emotion'){$('emotionResult').textContent='Escolheste: '+items[i][1]+'. Obrigado por partilhares como te sentes.';speak(items[i][1])}if(kind==='color'){$('learnResult').textContent='Esta é a cor '+items[i][1]+'. Muito bem por explorares!';speak(items[i][1])}saveStats()}))}
-makeCards('commCards',communication,'comm');makeCards('emotionCards',emotions,'emotion');makeCards('colorCards',colors,'color');
-function renderRoutine(){ $('routineList').innerHTML=routine.map((it,i)=>'<div class="routine"><span class="num">'+(i+1)+'</span><span style="font-size:25px">'+it[0]+'</span><strong>'+it[1]+'</strong><input type="checkbox" aria-label="Concluir '+it[1]+'" '+(completed.has(i)?'checked':'')+' data-step="'+i+'"></div>').join('');$('routineList').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{const i=Number(c.dataset.step);c.checked?completed.add(i):completed.delete(i);$('routineResult').textContent=completed.size+' de '+routine.length+' passos concluídos. Cada passo conta!';activityCount++;saveStats()}))}
-function resetRoutine(){completed.clear();renderRoutine();$('routineResult').textContent='A rotina está pronta para começar novamente.'}
-renderRoutine();
-const calmIdeas=[['☁️','Está tudo bem fazer uma pausa.','Podes ficar aqui um bocadinho, olhar à tua volta ou pedir ajuda a alguém em quem confias.'],['🌿','Encontra algo tranquilo à tua volta.','Se quiseres, repara numa cor, numa forma ou num objeto de que gostes.'],['🧸','Escolhe o que te faz sentir confortável.','Pode ser um brinquedo, uma manta, um lugar sossegado ou a presença de alguém querido.'],['💧','Um pouco de água pode ajudar.','Se te apetecer, pede água ou faz uma pausa da atividade.']];
-function calmNext(){chosen=(chosen+1)%calmIdeas.length;$('calmEmoji').textContent=calmIdeas[chosen][0];$('calmTitle').textContent=calmIdeas[chosen][1];$('calmText').textContent=calmIdeas[chosen][2];activityCount++;saveStats()}
-function saveProfile(){const p={name:$('childName').value.trim(),interests:$('childInterests').value.trim()};localStorage.setItem('tuli-demo-profile',JSON.stringify(p));$('profileResult').textContent='Perfil guardado neste dispositivo.'}
-function saveStats(){localStorage.setItem('tuli-demo-activities',String(activityCount));refreshProgress()}
-function refreshProgress(){const p=JSON.parse(localStorage.getItem('tuli-demo-profile')||'{}');$('childName').value=p.name||'';$('childInterests').value=p.interests||'';$('progressText').textContent=activityCount+' escolhas ou atividades nesta sessão. '+completed.size+' passos da rotina concluídos.'}
-function clearProgress(){activityCount=0;localStorage.removeItem('tuli-demo-activities');refreshProgress()}
-$('soundToggle').addEventListener('click',()=>{voiceOn=!voiceOn;$('soundToggle').textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz desligada';$('soundToggle').setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel()});
-activityCount=Number(localStorage.getItem('tuli-demo-activities')||0);refreshProgress();
-if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id);let voiceOn=true,activities=Number(localStorage.getItem('tuli-v2-activities')||0),sentenceParts=[],routineDone=new Set(),pairsFound=0,firstPick=null,lockMemory=false;
+const commGroups={
+'Quero':['🥤 Beber','🍎 Comer','🧸 Brincar','🎧 Ouvir música','📺 Ver','📖 Ler','🚽 Casa de banho','🛏️ Descansar'],
+'Preciso':['🤗 Ajuda','🛑 Parar','⏳ Esperar','🔁 Outra vez','🧥 Casaco','💧 Água','🧻 Lenço','🩹 Dói'],
+'Sentimentos':['😊 Feliz','😢 Triste','😠 Zangado/a','😟 Preocupado/a','😴 Cansado/a','😌 Tranquilo/a','🤩 Entusiasmado/a','🤔 Não sei'],
+'Pessoas':['👩 Mãe','👨 Pai','👧 Irmã','👵 Avó','👴 Avô','👩‍🏫 Professor/a','🧑‍⚕️ Terapeuta','🧑 Amigo/a'],
+'Lugares':['🏠 Casa','🏫 Escola','🌳 Parque','🛒 Loja','🚗 Carro','🛝 Recreio','🛏️ Quarto','🚿 Casa de banho'],
+'Atividades':['🪥 Lavar dentes','👕 Vestir','🍽️ Comer','🧩 Puzzle','🎨 Desenhar','⚽ Jogar','🛁 Tomar banho','🌙 Dormir']
+};
+const emotions=[['😊','Feliz'],['😢','Triste'],['😠','Zangado/a'],['😟','Preocupado/a'],['😴','Cansado/a'],['😌','Tranquilo/a'],['🤩','Entusiasmado/a'],['😳','Surpreendido/a'],['😣','Frustrado/a'],['🤔','Confuso/a'],['🥰','Carinhoso/a'],['😐','Assim-assim']];
+const support=[['🤗','Um abraço, se quiseres'],['🧸','O meu brinquedo'],['🎧','Menos barulho'],['🌿','Um lugar tranquilo'],['💧','Beber água'],['🧑‍🤝‍🧑','Estar com alguém']];
+const colors=[['🔴','Vermelho'],['🟡','Amarelo'],['🔵','Azul'],['🟢','Verde'],['🟣','Roxo'],['🟠','Laranja'],['⚫','Preto'],['⚪','Branco'],['🟤','Castanho'],['🩷','Rosa']];
+const shapes=[['🔴','Círculo'],['🟥','Quadrado'],['🔺','Triângulo'],['⭐','Estrela'],['❤️','Coração'],['⬭','Oval'],['💎','Losango'],['🌙','Crescente']];
+const numbers=['1','2','3','4','5','6','7','8','9','10'].map((n,i)=>[String(i+1),n]);
+const letters='ABCDEFGHIJ'.split('').map(x=>[x,x]);
+const routine=[['🌞','Acordar'],['🚽','Casa de banho'],['🪥','Lavar os dentes'],['🥣','Pequeno-almoço'],['👕','Vestir'],['🎒','Preparar para sair'],['🍽️','Almoçar'],['🧸','Brincar'],['🛁','Tomar banho'],['🌙','Preparar para dormir']];
+const calm=[['☁️','Fazer uma pausa','Podes ficar aqui um bocadinho, sem pressa.'],['🌿','Olhar à volta','Repara numa cor ou num objeto de que gostes.'],['🧸','Escolher conforto','Um brinquedo, uma manta ou alguém de confiança.'],['💧','Beber água','Se te apetecer, pede água e descansa.'],['🎧','Reduzir o som','Se ajudar, procura um local mais silencioso.'],['🖍️','Fazer um desenho','Podes desenhar livremente, sem objetivo.']];
+function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='pt-PT';u.rate=.88;window.speechSynthesis.speak(u)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='parents')refreshParents();updateHome()}
+function record(){activities++;localStorage.setItem('tuli-v2-activities',String(activities));updateHome();refreshParents()}
+function makeCards(target,items,callback){$(target).innerHTML=items.map((it,i)=>'<button class="card" data-i="'+i+'"><span class="big">'+it[0]+'</span><strong>'+it[1]+'</strong></button>').join('');$(target).querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>callback(items[i],i)))}
+function renderCommFilters(){let keys=Object.keys(commGroups);$('commFilters').innerHTML=keys.map((k,i)=>'<button class="'+(i===0?'active':'')+'" data-group="'+k+'">'+k+'</button>').join('');$('commFilters').querySelectorAll('button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#commFilters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderComm(b.dataset.group)})}
+function renderComm(group){let items=commGroups[group].map(x=>{let p=x.split(' ');return [p[0],p.slice(1).join(' ')]});makeCards('commCards',items,(item)=>{sentenceParts.push(item[1]);$('sentence').textContent=sentenceParts.join(' ');speak(item[1]);record()})}
+function speakSentence(){speak(sentenceParts.join(' ')||'Escolhe cartões para construir uma mensagem.')}
+function clearSentence(){$('sentence').textContent='A tua mensagem vai aparecer aqui.';sentenceParts=[]}
+function getFav(){try{return JSON.parse(localStorage.getItem('tuli-favorites')||'[]')}catch(e){return []}}
+function saveFavoriteSentence(){let s=sentenceParts.join(' ').trim();if(!s)return;let a=getFav();if(!a.includes(s))a.push(s);localStorage.setItem('tuli-favorites',JSON.stringify(a));renderFavorites();$('sentence').textContent='Frase guardada: '+s}
+function renderFavorites(){let a=getFav();['favoriteSentences','parentFavorites'].forEach(id=>{if($(id))$(id).innerHTML=a.length?a.map(s=>'<button class="chip" data-s="'+encodeURIComponent(s)+'">'+s+'</button>').join(''):'<span class="smallprint">Ainda não há frases guardadas.</span>'});document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{let s=decodeURIComponent(b.dataset.s);sentenceParts=s.split(' ');$('sentence').textContent=s;speak(s);showView('communication')})}
+function addCustomCard(){let e=$('customSymbol').value.trim()||'💬',w=$('customWord').value.trim();if(!w){$('customNotice').textContent='Escreve primeiro uma palavra ou mensagem.';return}if(!commGroups['Personalizados'])commGroups['Personalizados']=[];commGroups['Personalizados'].push(e+' '+w);renderCommFilters();$('customNotice').textContent='Cartão adicionado à categoria Personalizados.';$('customWord').value='';$('customSymbol').value=''}
+makeCards('emotionCards',emotions,(it)=>{$('emotionResult').textContent='Escolheste: '+it[1]+'. Obrigado por partilhares como te sentes.';speak(it[1]);record()});
+makeCards('supportCards',support,(it)=>{$('emotionResult').textContent='Talvez ajude: '+it[1]+'. Podes aceitar ou recusar.';speak(it[1]);record()});
+function showGame(name,btn){['colors','shapes','numbers','letters','match'].forEach(n=>$('game-'+n).classList.toggle('hide',n!==name));document.querySelectorAll('#gameTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+makeCards('colorCards',colors,(it)=>{$('learnResult').textContent='Esta é a cor '+it[1]+'.';speak(it[1]);record()});
+makeCards('shapeCards',shapes,(it)=>{$('shapeResult').textContent='Esta é a forma: '+it[1]+'.';speak(it[1]);record()});
+makeCards('numberCards',numbers,(it)=>{$('numberResult').textContent='Número '+it[1]+'. Vamos contar juntos!';speak(it[1]);record()});
+makeCards('letterCards',letters,(it)=>{$('letterResult').textContent='Esta é a letra '+it[1]+'.';speak(it[1]);record()});
+makeCards('calmCards',calm,(it)=>{$('calmResult').textContent=it[1]+': '+it[2];speak(it[1]);record()});
+makeCards('comfortCards',[['🧸','Brinquedo preferido'],['🛋️','Lugar confortável'],['🎧','Auscultadores'],['🧣','Manta macia']],(it)=>{$('calmResult').textContent='Ideia de conforto: '+it[1]+'.';record()});
+function startMemory(){let deck=['🐱','🐶','🐸','🦋','🚗','⭐','🍎','🌈'];deck=[...deck,...deck].sort(()=>Math.random()-.5);firstPick=null;lockMemory=false;pairsFound=0;$('memoryResult').textContent='Pares encontrados: 0';$('memoryCards').innerHTML=deck.map((v,i)=>'<button class="card" data-v="'+v+'" data-i="'+i+'"><span class="big">❔</span><strong>Virar carta</strong></button>').join('');$('memoryCards').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(lockMemory||b.dataset.done||b===firstPick)return;b.querySelector('.big').textContent=b.dataset.v;b.querySelector('strong').textContent='';if(!firstPick){firstPick=b;return}if(firstPick.dataset.v===b.dataset.v){firstPick.dataset.done='1';b.dataset.done='1';pairsFound++;$('memoryResult').textContent='Muito bem! Pares encontrados: '+pairsFound+' de 8.';firstPick=null;record();if(pairsFound===8)$('memoryResult').textContent='Conseguiste encontrar todos os pares! Podes jogar novamente.'}else{lockMemory=true;let old=firstPick;firstPick=null;setTimeout(()=>{old.querySelector('.big').textContent='❔';b.querySelector('.big').textContent='❔';lockMemory=false},750)}})}
+startMemory();
+function renderRoutine(){let total=routine.length,done=routineDone.size;$('routineList').innerHTML=routine.map((it,i)=>'<div class="routine"><span class="num">'+(i+1)+'</span><span style="font-size:24px">'+it[0]+'</span><strong>'+it[1]+'</strong><input type="checkbox" aria-label="Concluir '+it[1]+'" '+(routineDone.has(i)?'checked':'')+' data-step="'+i+'"></div>').join('');$('routineList').querySelectorAll('input').forEach(c=>c.onchange=()=>{let i=Number(c.dataset.step);c.checked?routineDone.add(i):routineDone.delete(i);updateRoutine();record()});updateRoutine()}
+function updateRoutine(){let done=routineDone.size,total=routine.length;$('routineResult').textContent=done+' de '+total+' passos concluídos. Cada passo conta!';$('routineBar').style.width=(total?done/total*100:0)+'%';updateHome()}
+function resetRoutine(){routineDone.clear();renderRoutine()}function clearRoutine(){resetRoutine()}
+function addRoutineStep(){$('routineEmoji').focus()}
+function saveRoutineStep(){let e=$('routineEmoji').value.trim()||'⭐',t=$('routineText').value.trim();if(!t)return;routine.push([e,t]);$('routineEmoji').value='';$('routineText').value='';renderRoutine()}
+function saveProfile(){let p={name:$('childName').value.trim(),age:$('childAge').value,interests:$('childInterests').value.trim(),notes:$('childNotes').value.trim()};localStorage.setItem('tuli-v2-profile',JSON.stringify(p));$('profileResult').textContent='Perfil guardado neste dispositivo.'}
+function refreshParents(){let p={};try{p=JSON.parse(localStorage.getItem('tuli-v2-profile')||'{}')}catch(e){}$('childName').value=p.name||'';$('childAge').value=p.age||'';$('childInterests').value=p.interests||'';$('childNotes').value=p.notes||'';$('parentActivities').textContent=activities;$('parentPairs').textContent=pairsFound;$('progressText').textContent=activities+' atividades registadas nesta demonstração. '+routineDone.size+' passos da rotina concluídos.';renderFavorites()}
+function clearProgress(){activities=0;pairsFound=0;localStorage.removeItem('tuli-v2-activities');refreshParents();updateHome()}
+function updateHome(){$('homeActivities').textContent=activities;$('homeRoutine').textContent=routineDone.size+'/'+routine.length}
+$('soundToggle').onclick=()=>{voiceOn=!voiceOn;$('soundToggle').textContent=voiceOn?'🔊 Voz ligada':'🔇 Voz desligada';$('soundToggle').setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+renderCommFilters();renderComm('Quero');renderRoutine();renderFavorites();updateHome();if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
