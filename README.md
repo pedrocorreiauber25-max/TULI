@@ -6,6 +6,7 @@ Aplicação web progressiva em português do Brasil, destinada a apoiar comunica
 - Cartões de comunicação e construção de mensagens.
 - Emoções, escolhas e sugestões de apoio.
 - Exploração de cores, formas, números, letras e memória.
+- Missões interativas de descoberta com 12 desafios sobre animais, comparação, organização e atenção, com alternativas em ordem variável, repetição e reforço positivo.
 - Trilha infantil com 12 desafios progressivos de cores, animais, formas, escolhas, números, emoções, rotina, comunicação e atenção; respostas por toque, sem exigir fala e com reforço positivo.
 - Rotinas visuais personalizáveis.
 - Pausas e sugestões de conforto.
