@@ -39,3 +39,10 @@ A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete de
 - 12 desafios visuais de sequências e padrões com cores, formas, animais, alimentos e objetos.
 - Alternativas em ordem variável, repetição da instrução, tentativa sem punição e reforço positivo.
 - A atividade não exige resposta falada e não é uma avaliação clínica.
+
+
+### Jogo da memória com dificuldade ajustável
+
+- Três níveis de dificuldade: 3, 5 ou 8 pares.
+- Número de tentativas e pares encontrados apresentados durante a atividade.
+- Cartas com identificação acessível e feedback positivo; a dificuldade pode ser ajustada ao conforto da criança.
