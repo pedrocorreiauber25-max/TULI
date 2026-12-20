@@ -187,7 +187,7 @@
     const row={
       parent_id:currentUser.id,
       nickname:String(profile.name||'Criança').trim().slice(0,40)||'Criança',
-      age_band:['2-3','4-6'].includes(profile.age)?profile.age:null,
+      age_band:profile.age&&String(profile.age).startsWith('2')?'2-3':(profile.age&&String(profile.age).startsWith('4')||profile.age&&String(profile.age).startsWith('5')||profile.age&&String(profile.age).startsWith('6')?'4-6':null),
       interests,
       grammar_preference:['feminino','masculino','neutro','nao-informar'].includes(profile.grammar)?profile.grammar:'nao-informar',
       communication_preference:['fala','algumas-palavras','sem-fala','gestos-imagens','variavel','nao-informar'].includes(profile.communication)?profile.communication:'nao-informar',
