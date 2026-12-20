@@ -11,7 +11,7 @@ Aplicação web progressiva em português do Brasil, destinada a apoiar comunica
 - Preferências de acessibilidade.
 - Perfil infantil com preferências de linguagem, comunicação e som.
 - Primeira integração de conta familiar Supabase: cadastro, login, recuperação de senha, sessão persistente, sair deste dispositivo, encerrar outras sessões e encerrar todas as sessões.
-- Sincronização inicial do perfil infantil com a base de dados da família.
+- Sincronização do perfil infantil, rotinas, cartões personalizados, frases favoritas e contador de atividades com a base de dados da família.
 
 ## Segurança e limitações
 Esta versão está em implementação e **não está pronta para uso comercial**. A chave presente em `supabase-config.js` é uma chave publicável; nunca inserir chaves service_role ou segredos no navegador ou no GitHub.
