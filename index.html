@@ -20,7 +20,7 @@
 <button class="tile mint" onclick="showView('communication')"><span class="emoji">💬</span><strong>Comunicação</strong><span>Expressar necessidades e escolhas</span></button>
 <button class="tile peach" onclick="showView('emotions')"><span class="emoji">💗</span><strong>Emoções</strong><span>Reconhecer e expressar sentimentos</span></button>
 <button class="tile yellow" onclick="showView('learning')"><span class="emoji">🧩</span><strong>Aprendizagem</strong><span>Jogos de cores, formas e números</span></button>
-<button class="tile lilac" onclick="showView('routines')"><span class="emoji">🗓️</span><strong>Rotinas</strong><span>Organizar o dia passo a passo</span></button>
+<button class="tile lilac" onclick="showView('routines')"><span class="emoji">🗓️</span><strong>Rotinas</strong><span>Organizar o dia etapa a etapa</span></button>
 <button class="tile blue" onclick="showView('calm')"><span class="emoji">🌤️</span><strong>Bem-estar</strong><span>Pausas e estratégias tranquilas</span></button>
 <button class="tile cream" onclick="showView('parents')"><span class="emoji">👨‍👩‍👧</span><strong>Área dos responsáveis</strong><span>Personalização e acompanhamento</span></button>
 </div><div class="notice">🌿 <strong>Cada criança tem seu próprio ritmo.</strong> Não há competição nem obrigação de falar. A criança pode participar falando, apontando, escolhendo ou apenas observando.</div>
@@ -37,7 +37,7 @@
 <div id="game-colors"><h3>Descubra as cores</h3><div class="cards" id="colorCards"></div><div class="result" id="learnResult">Escolha uma cor para explorar.</div></div>
 <div id="game-shapes" class="hide"><h3>Conheça as formas</h3><div class="cards" id="shapeCards"></div><div class="result" id="shapeResult">Escolha uma forma.</div></div>
 <div id="game-numbers" class="hide"><h3>Vamos contar</h3><div class="cards" id="numberCards"></div><div class="result" id="numberResult">Escolha um número.</div></div>
-<div id="game-letters" class="hide"><h3>Explore as letras</h3><div class="cards" id="letterCards"></div><div class="result" id="letterResult">Escolhe uma letra.</div></div>
+<div id="game-letters" class="hide"><h3>Explore as letras</h3><div class="cards" id="letterCards"></div><div class="result" id="letterResult">Escolha uma letra.</div></div>
 <div id="game-match" class="hide"><h3>Encontre os pares</h3><p class="smallprint">Toque em duas cartas de cada vez para encontrar os pares iguais.</p><div class="cards" id="memoryCards"></div><div class="result" id="memoryResult">Pares encontrados: 0</div><button class="pill" onclick="startMemory()">↻ Novo jogo</button></div>
 </section>
 
@@ -72,10 +72,10 @@ const shapes=[['🔴','Círculo'],['🟥','Quadrado'],['🔺','Triângulo'],['�
 const numbers=['1','2','3','4','5','6','7','8','9','10'].map((n,i)=>[String(i+1),n]);
 const letters='ABCDEFGHIJ'.split('').map(x=>[x,x]);
 let routine=safeLoad('tuli-routine-steps',[['🌞','Acordar'],['🚽','Banheiro'],['🪥','Lavar os dentes'],['🥣','Café da manhã'],['👕','Me vestir'],['🎒','Me preparar para sair'],['🍽️','Almoçar'],['🧸','Brincar'],['🛁','Tomar banho'],['🌙','Preparar para dormir']]);
-const calm=[['☁️','Fazer uma pausa','Você pode ficar aqui um pouquinho, sem pressa.'],['🌿','Olhar ao redor','Observe uma cor ou um objeto de que você goste.'],['🧸','Escolher algo confortável','Um brinquedo, um cobertor ou alguém de confiança.'],['💧','Beber água','Se tiver vontade, peça água e descanse.'],['🎧','Reduzir o som','Se ajudar, procure um lugar mais silencioso.'],['🖍️','Fazer um desenho','Você pode desenhar livremente, sem objetivo.']];
+const calm=[['☁️','Fazer uma pausa','Você pode ficar aqui um pouquinho, sem pressa.'],['🌿','Olhar ao redor','Observe uma cor ou um objeto de que você goste.'],['🧸','Escolhar algo confortável','Um brinquedo, um cobertor ou alguém de confiança.'],['💧','Beber água','Se tiver vontade, peça água e descanse.'],['🎧','Reduzir o som','Se ajudar, procure um lugar mais silencioso.'],['🖍️','Fazer um desenho','Você pode desenhar livremente, sem objetivo.']];
 if(savedCustomCards.length)commGroups['Personalizados']=savedCustomCards;
 // Atualiza etapas padrão antigas para português do Brasil, preservando etapas personalizadas.
-const routinePtBR={'Casa de banho':'Banheiro','Lavar os dentes':'Escovar os dentes','Pequeno-almoço':'Café da manhã','Preparar para sair':'Me preparar para sair','Tomar banho':'Tomar banho'};
+const routinePtBR={'Banheiro':'Banheiro','Lavar os dentes':'Escovar os dentes','Café da manhã':'Café da manhã','Preparar para sair':'Me preparar para sair','Tomar banho':'Tomar banho'};
 routine=routine.map(step=>[step[0],routinePtBR[step[1]]||step[1]]);localStorage.setItem('tuli-routine-steps',JSON.stringify(routine));
 function persistRoutine(){localStorage.setItem('tuli-routine-steps',JSON.stringify(routine));localStorage.setItem('tuli-routine-done',JSON.stringify([...routineDone]));}
 function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.94;u.pitch=1.28;u.volume=1;const voices=window.speechSynthesis.getVoices();const brVoice=voices.find(v=>/^pt-BR$/i.test(v.lang))||voices.find(v=>/^pt[-_]BR/i.test(v.lang));if(brVoice)u.voice=brVoice;window.speechSynthesis.speak(u)}
@@ -92,7 +92,7 @@ function saveFavoriteSentence(){let s=sentenceParts.join(' ').trim();if(!s)retur
 function renderFavorites(){let a=getFav();['favoriteSentences','parentFavorites'].forEach(id=>{if($(id))$(id).innerHTML=a.length?a.map(s=>'<button class="chip" data-s="'+encodeURIComponent(s)+'">'+escapeHTML(s)+'</button>').join(''):'<span class="smallprint">Ainda não há frases salvas.</span>'});document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{let s=decodeURIComponent(b.dataset.s);sentenceParts=s.split(' ');$('sentence').textContent=s;speak(s);showView('communication')})}
 function addCustomCard(){let e=$('customSymbol').value.trim()||'💬',w=$('customWord').value.trim();if(!w){$('customNotice').textContent='Escreva primeiro uma palavra ou mensagem.';return}if(!commGroups['Personalizados'])commGroups['Personalizados']=[];commGroups['Personalizados'].push(e+' '+w);localStorage.setItem('tuli-custom-cards',JSON.stringify(commGroups['Personalizados']));renderCommFilters();$('customNotice').textContent='Cartão adicionado à categoria Personalizados.';$('customWord').value='';$('customSymbol').value=''}
 makeCards('emotionCards',emotions,(it)=>{$('emotionResult').textContent='Você escolheu: '+it[1]+'. Obrigado por compartilhar como está se sentindo.';speak(it[1]);record()});
-makeCards('supportCards',support,(it)=>{$('emotionResult').textContent='Talvez ajude: '+it[1]+'. Podes aceitar ou recusar.';speak(it[1]);record()});
+makeCards('supportCards',support,(it)=>{$('emotionResult').textContent='Talvez ajude: '+it[1]+'. Você pode aceitar ou recusar.';speak(it[1]);record()});
 function showGame(name,btn){['colors','shapes','numbers','letters','match'].forEach(n=>$('game-'+n).classList.toggle('hide',n!==name));document.querySelectorAll('#gameTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 makeCards('colorCards',colors,(it)=>{$('learnResult').textContent='Esta é a cor '+it[1]+'.';speak(it[1]);record()});
 makeCards('shapeCards',shapes,(it)=>{$('shapeResult').textContent='Esta é a forma: '+it[1]+'.';speak(it[1]);record()});
@@ -112,7 +112,7 @@ function toggleLargeText(){localStorage.setItem('tuli-large-text',document.body.
 function toggleContrast(){localStorage.setItem('tuli-high-contrast',document.body.classList.contains('high-contrast')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de contraste atualizada.'}
 function toggleQuietMode(){localStorage.setItem('tuli-quiet-mode',document.body.classList.contains('quiet-mode')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de estímulos atualizada.'}
 function saveProfile(){let p={name:$('childName').value.trim(),age:$('childAge').value,interests:$('childInterests').value.trim(),notes:$('childNotes').value.trim()};localStorage.setItem('tuli-v2-profile',JSON.stringify(p));$('profileResult').textContent='Perfil salvo neste dispositivo.'}
-function refreshParents(){let p={};try{p=JSON.parse(localStorage.getItem('tuli-v2-profile')||'{}')}catch(e){}$('childName').value=p.name||'';$('childAge').value=p.age||'';$('childInterests').value=p.interests||'';$('childNotes').value=p.notes||'';$('parentActivities').textContent=activities;$('parentPapairs').textContent=pairsFound;$('progressText').textContent=activities+' atividades registradas nesta demonstração. '+routineDone.size+' etapas da rotina concluídos.';renderFavorites()}
+function refreshParents(){let p={};try{p=JSON.parse(localStorage.getItem('tuli-v2-profile')||'{}')}catch(e){}$('childName').value=p.name||'';$('childAge').value=p.age||'';$('childInterests').value=p.interests||'';$('childNotes').value=p.notes||'';$('parentActivities').textContent=activities;$('parentPapairs').textContent=pairsFound;$('progressText').textContent=activities+' atividades registradas nesta demonstração. '+routineDone.size+' etapas da rotina concluídas.';renderFavorites()}
 function clearProgress(){activities=0;pairsFound=0;localStorage.removeItem('tuli-v2-activities');refreshParents();updateHome()}
 function updateHome(){$('homeActivities').textContent=activities;$('homeRoutine').textContent=routineDone.size+'/'+routine.length}
 $('soundToggle').onclick=()=>{voiceOn=!voiceOn;$('soundToggle').textContent=voiceOn?'🔊 Voz ativada':'🔇 Voz desligada';$('soundToggle').setAttribute('aria-pressed',String(voiceOn));if(!voiceOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
