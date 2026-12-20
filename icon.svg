@@ -1,1 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#dff2e8"/><path d="M256 390c-88 0-151-67-151-151 0-68 48-125 116-139 10-2 20 5 20 16v28c0 11-8 19-18 22-36 11-61 41-61 79 0 47 39 85 94 85s94-38 94-85c0-38-25-68-61-79-10-3-18-11-18-22v-28c0-11 10-18 20-16 68 14 116 71 116 139 0 84-63 151-151 151z" fill="#397e76"/><circle cx="221" cy="235" r="10" fill="#fff"/><circle cx="291" cy="235" r="10" fill="#fff"/><path d="M229 270q27 25 54 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><path d="M256 90c-3-43 23-68 62-71-1 39-22 66-62 71z" fill="#79b99a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">TULI</title><desc id="desc">Mascote robô simpático com coração e peças coloridas.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bfeeff"/><stop offset=".52" stop-color="#e6d9ff"/><stop offset="1" stop-color="#ffe2cf"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e9f4"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#17375e"/><stop offset="1" stop-color="#071d3c"/></linearGradient>
+ <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff719c"/><stop offset="1" stop-color="#ffb05e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#315d7a" flood-opacity=".2"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M66 180a190 190 0 0 1 380 0" fill="none" stroke="#fff" stroke-width="19" stroke-linecap="round" opacity=".8"/>
+<path d="M96 174a160 160 0 0 1 320 0" fill="none" stroke="#ff9b83" stroke-width="14" stroke-linecap="round"/>
+<path d="M125 174a131 131 0 0 1 262 0" fill="none" stroke="#ffd66e" stroke-width="14" stroke-linecap="round"/>
+<g filter="url(#shadow)">
+ <path d="M256 91v35" stroke="#347fc1" stroke-width="13" stroke-linecap="round"/><circle cx="256" cy="79" r="18" fill="#53c8f4" stroke="#fff" stroke-width="6"/>
+ <rect x="98" y="156" width="316" height="278" rx="94" fill="url(#body)" stroke="#9cc5dd" stroke-width="8"/>
+ <rect x="124" y="182" width="264" height="176" rx="66" fill="url(#screen)"/>
+ <path d="M180 258q18-25 36 0" fill="none" stroke="#65e6ff" stroke-width="13" stroke-linecap="round"/>
+ <path d="M296 258q18-25 36 0" fill="none" stroke="#65e6ff" stroke-width="13" stroke-linecap="round"/>
+ <path d="M220 302q36 34 72 0" fill="none" stroke="#65e6ff" stroke-width="13" stroke-linecap="round"/>
+ <circle cx="164" cy="290" r="8" fill="#ff8daf"/><circle cx="348" cy="290" r="8" fill="#ff8daf"/>
+ <path d="M213 390l-28-25c-24-24 10-56 34-31l37 37 37-37c24-25 58 7 34 31l-71 68z" fill="url(#heart)" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M112 256h-25m25 0v52m301-52h25m-25 0v52" stroke="#8acbe8" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g stroke="#fff" stroke-width="7" stroke-linejoin="round">
+ <rect x="49" y="300" width="68" height="68" rx="19" fill="#8bd66f" transform="rotate(-13 83 334)"/>
+ <path d="M77 317h17v13h13v17H94v13H77v-13H64v-17h13z" fill="#fff3a7" stroke="#fff"/>
+ <rect x="395" y="106" width="66" height="66" rx="18" fill="#a88af5" transform="rotate(12 428 139)"/>
+ <path d="M411 124h34v31h-34z" fill="#fff" stroke="#fff"/><path d="M418 133h20m-20 8h20m-20 8h13" stroke="#8d75d5" stroke-width="4" stroke-linecap="round"/>
+</g>
+<path d="M256 465c-70 0-127-9-166-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<path d="M256 465c70 0 127-9 166-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+</svg>
