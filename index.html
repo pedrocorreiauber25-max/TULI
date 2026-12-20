@@ -60,22 +60,22 @@ const savedCustomCards=safeLoad('tuli-custom-cards',[]);
 const commGroups={
 'Quero':['🥤 Beber','🍎 Comer','🧸 Brincar','🎧 Ouvir música','📺 Ver','📖 Ler','🚽 Banheiro','🛏️ Descansar'],
 'Preciso':['🤗 Ajuda','🛑 Parar','⏳ Esperar','🔁 De novo','🧥 Casaco','💧 Água','🧻 Lenço','🩹 Está doendo'],
-'Sentimentos':['😊 Feliz','😢 Triste','😠 Bravo/a','😟 Preocupado/a','😴 Cansado/a','😌 Calmo/a','🤩 Animado/a','🤔 Não sei'],
+'Sentimentos':['😊 Feliz','😢 Triste','😠 Bravo(a)','😟 Preocupado(a)','😴 Cansado(a)','😌 Calmo(a)','🤩 Animado/a','🤔 Não sei'],
 'Pessoas':['👩 Mamãe','👨 Papai','👧 Irmã','👵 Vovó','👴 Vovô','👩‍🏫 Professor(a)','🧑‍⚕️ Terapeuta','🧑 Amigo(a)'],
 'Lugares':['🏠 Casa','🏫 Escola','🌳 Parque','🛒 Loja','🚗 Carro','🛝 Parquinho','🛏️ Quarto','🚿 Banheiro'],
 'Atividades':['🪥 Escovar os dentes','👕 Me vestir','🍽️ Comer','🧩 Quebra-cabeça','🎨 Desenhar','⚽ Jogar','🛁 Tomar banho','🌙 Dormir']
 };
-const emotions=[['😊','Feliz'],['😢','Triste'],['😠','Bravo/a'],['😟','Preocupado/a'],['😴','Cansado/a'],['😌','Calmo/a'],['🤩','Animado/a'],['😳','Surpreendido/a'],['😣','Frustrado/a'],['🤔','Confuso/a'],['🥰','Carinhoso/a'],['😐','Assim-assim']];
+const emotions=[['😊','Feliz'],['😢','Triste'],['😠','Bravo(a)'],['😟','Preocupado(a)'],['😴','Cansado(a)'],['😌','Calmo(a)'],['🤩','Animado/a'],['😳','Surpreso(a)'],['😣','Frustrado(a)'],['🤔','Confuso(a)'],['🥰','Carinhoso(a)'],['😐','Assim-assim']];
 const support=[['🤗','Um abraço, se você quiser'],['🧸','Meu brinquedo'],['🎧','Menos barulho'],['🌿','Um lugar tranquilo'],['💧','Beber água'],['🧑‍🤝‍🧑','Ficar com alguém']];
 const colors=[['🔴','Vermelho'],['🟡','Amarelo'],['🔵','Azul'],['🟢','Verde'],['🟣','Roxo'],['🟠','Laranja'],['⚫','Preto'],['⚪','Branco'],['🟤','Marrom'],['🩷','Rosa']];
 const shapes=[['🔴','Círculo'],['🟥','Quadrado'],['🔺','Triângulo'],['⭐','Estrela'],['❤️','Coração'],['⬭','Oval'],['💎','Losango'],['🌙','Lua crescente']];
 const numbers=['1','2','3','4','5','6','7','8','9','10'].map((n,i)=>[String(i+1),n]);
 const letters='ABCDEFGHIJ'.split('').map(x=>[x,x]);
-let routine=safeLoad('tuli-routine-steps',[['🌞','Acordar'],['🚽','Banheiro'],['🪥','Lavar os dentes'],['🥣','Café da manhã'],['👕','Me vestir'],['🎒','Me preparar para sair'],['🍽️','Almoçar'],['🧸','Brincar'],['🛁','Tomar banho'],['🌙','Preparar para dormir']]);
-const calm=[['☁️','Fazer uma pausa','Você pode ficar aqui um pouquinho, sem pressa.'],['🌿','Olhar ao redor','Observe uma cor ou um objeto de que você goste.'],['🧸','Escolher algo confortável','Um brinquedo, um cobertor ou alguém de confiança.'],['💧','Beber água','Se tiver vontade, peça água e descanse.'],['🎧','Reduzir o som','Se ajudar, procure um lugar mais silencioso.'],['🖍️','Fazer um desenho','Você pode desenhar livremente, sem objetivo.']];
+let routine=safeLoad('tuli-routine-steps',[['🌞','Acordar'],['🚽','Banheiro'],['🪥','Escovar os dentes'],['🥣','Café da manhã'],['👕','Me vestir'],['🎒','Me preparar para sair'],['🍽️','Almoçar'],['🧸','Brincar'],['🛁','Tomar banho'],['🌙','Me preparar para dormir']]);
+const calm=[['☁️','Fazer uma pausa','Você pode ficar aqui um pouquinho, sem pressa.'],['🌿','Olhar ao redor','Observe uma cor ou um objeto de que você goste.'],['🧸','Escolhar algo confortável','Um brinquedo, um cobertor ou alguém de confiança.'],['💧','Beber água','Se tiver vontade, peça água e descanse.'],['🎧','Reduzir o som','Se ajudar, procure um lugar mais silencioso.'],['🖍️','Fazer um desenho','Você pode desenhar livremente, sem objetivo.']];
 if(savedCustomCards.length)commGroups['Personalizados']=savedCustomCards;
-// Atualiza etapas padrão antigas para português do Brasil, preservando etapas personalizadas.
-const routinePtBR={'Banheiro':'Banheiro','Lavar os dentes':'Escovar os dentes','Café da manhã':'Café da manhã','Preparar para sair':'Me preparar para sair','Tomar banho':'Tomar banho'};
+// Asualiza etapas padrão antigas para português do Brasil, preservando etapas personalizadas.
+const routinePtBR={'Banheiro':'Banheiro','Escovar os dentes':'Escovar os dentes','Café da manhã':'Café da manhã','Preparar para sair':'Me preparar para sair','Tomar banho':'Tomar banho'};
 routine=routine.map(step=>[step[0],routinePtBR[step[1]]||step[1]]);localStorage.setItem('tuli-routine-steps',JSON.stringify(routine));
 function persistRoutine(){localStorage.setItem('tuli-routine-steps',JSON.stringify(routine));localStorage.setItem('tuli-routine-done',JSON.stringify([...routineDone]));}
 function speak(t){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';u.rate=.94;u.pitch=1.28;u.volume=1;const voices=window.speechSynthesis.getVoices();const brVoice=voices.find(v=>/^pt-BR$/i.test(v.lang))||voices.find(v=>/^pt[-_]BR/i.test(v.lang));if(brVoice)u.voice=brVoice;window.speechSynthesis.speak(u)}
@@ -91,7 +91,7 @@ function getFav(){try{return JSON.parse(localStorage.getItem('tuli-favorites')||
 function saveFavoriteSentence(){let s=sentenceParts.join(' ').trim();if(!s)return;let a=getFav();if(!a.includes(s))a.push(s);localStorage.setItem('tuli-favorites',JSON.stringify(a));renderFavorites();$('sentence').textContent='Frase salva: '+s}
 function renderFavorites(){let a=getFav();['favoriteSentences','parentFavorites'].forEach(id=>{if($(id))$(id).innerHTML=a.length?a.map(s=>'<button class="chip" data-s="'+encodeURIComponent(s)+'">'+escapeHTML(s)+'</button>').join(''):'<span class="smallprint">Ainda não há frases salvas.</span>'});document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{let s=decodeURIComponent(b.dataset.s);sentenceParts=s.split(' ');$('sentence').textContent=s;speak(s);showView('communication')})}
 function addCustomCard(){let e=$('customSymbol').value.trim()||'💬',w=$('customWord').value.trim();if(!w){$('customNotice').textContent='Escreva primeiro uma palavra ou mensagem.';return}if(!commGroups['Personalizados'])commGroups['Personalizados']=[];commGroups['Personalizados'].push(e+' '+w);localStorage.setItem('tuli-custom-cards',JSON.stringify(commGroups['Personalizados']));renderCommFilters();$('customNotice').textContent='Cartão adicionado à categoria Personalizados.';$('customWord').value='';$('customSymbol').value=''}
-makeCards('emotionCards',emotions,(it)=>{$('emotionResult').textContent='Você escolheu: '+it[1]+'. Obrigado por compartilhar como está se sentindo.';speak(it[1]);record()});
+makeCards('emotionCards',emotions,(it)=>{$('emotionResult').textContent='Você escolheu: '+it[1]+'. Obrigado por comcompartilhar como está se sentindo.';speak(it[1]);record()});
 makeCards('supportCards',support,(it)=>{$('emotionResult').textContent='Talvez ajude: '+it[1]+'. Você pode aceitar ou recusar.';speak(it[1]);record()});
 function showGame(name,btn){['colors','shapes','numbers','letters','match'].forEach(n=>$('game-'+n).classList.toggle('hide',n!==name));document.querySelectorAll('#gameTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 makeCards('colorCards',colors,(it)=>{$('learnResult').textContent='Esta é a cor '+it[1]+'.';speak(it[1]);record()});
@@ -108,9 +108,9 @@ function resetRoutine(){routineDone.clear();persistRoutine();renderRoutine()}fun
 function addRoutineStep(){$('routineEmoji').focus()}
 function saveRoutineStep(){let e=$('routineEmoji').value.trim()||'⭐',t=$('routineText').value.trim();if(!t)return;routine.push([e,t]);persistRoutine();$('routineEmoji').value='';$('routineText').value='';renderRoutine()}
 function applyAccessibility(){document.body.classList.toggle('large-text',localStorage.getItem('tuli-large-text')==='1');document.body.classList.toggle('high-contrast',localStorage.getItem('tuli-high-contrast')==='1');document.body.classList.toggle('quiet-mode',localStorage.getItem('tuli-quiet-mode')==='1')}
-function toggleLargeText(){localStorage.setItem('tuli-large-text',document.body.classList.contains('large-text')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de tamanho de texto atualizada.'}
-function toggleContrast(){localStorage.setItem('tuli-high-contrast',document.body.classList.contains('high-contrast')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de contraste atualizada.'}
-function toggleQuietMode(){localStorage.setItem('tuli-quiet-mode',document.body.classList.contains('quiet-mode')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de estímulos atualizada.'}
+function toggleLargeText(){localStorage.setItem('tuli-large-text',document.body.classList.contains('large-text')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de tamanho de texto asualizada.'}
+function toggleContrast(){localStorage.setItem('tuli-high-contrast',document.body.classList.contains('high-contrast')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de contraste asualizada.'}
+function toggleQuietMode(){localStorage.setItem('tuli-quiet-mode',document.body.classList.contains('quiet-mode')?'0':'1');applyAccessibility();$('accessibilityStatus').textContent='Preferência de estímulos asualizada.'}
 function saveProfile(){let p={name:$('childName').value.trim(),age:$('childAge').value,interests:$('childInterests').value.trim(),notes:$('childNotes').value.trim()};localStorage.setItem('tuli-v2-profile',JSON.stringify(p));$('profileResult').textContent='Perfil salvo neste dispositivo.'}
 function refreshParents(){let p={};try{p=JSON.parse(localStorage.getItem('tuli-v2-profile')||'{}')}catch(e){}$('childName').value=p.name||'';$('childAge').value=p.age||'';$('childInterests').value=p.interests||'';$('childNotes').value=p.notes||'';$('parentActivities').textContent=activities;$('parentPairs').textContent=pairsFound;$('progressText').textContent=activities+' atividades registradas nesta demonstração. '+routineDone.size+' etapas da rotina concluídas.';renderFavorites()}
 function clearProgress(){activities=0;pairsFound=0;localStorage.removeItem('tuli-v2-activities');refreshParents();updateHome()}
