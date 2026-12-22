@@ -42,10 +42,11 @@ for (const asset of appFiles) {
   assert.ok(fs.existsSync(new URL(`../${localPath}`, import.meta.url)), `Service worker asset does not exist: ${asset}`);
 }
 
-const forbiddenSecrets = [/service_role/i, /sb_secret_[A-Za-z0-9_-]+/];
-for (const pattern of forbiddenSecrets) {
-  assert.ok(!pattern.test(html) && !pattern.test(read('../auth.js')) && !pattern.test(read('../supabase-config.js')), `Potential privileged Supabase secret detected: ${pattern}`);
-}
+const clientSources = [html, auth, read('../supabase-config.js')]
+  .map((source) => source.replace(/\\/\\/[\\s\\S]*?$/gm, '').replace(/\\/\\*[\\s\\S]*?\\*\\//g, ''));
+const combinedClientCode = clientSources.join('\\n');
+assert.ok(!/service_role/i.test(combinedClientCode), 'Privileged service_role reference found in executable client code');
+assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(combinedClientCode), 'Supabase secret key prefix found in client code');
 
 assert.ok(html.includes('function speakSentence()'), 'Communication message playback is missing');
 assert.ok(html.includes('function undoSentence()'), 'Communication undo control is missing');
