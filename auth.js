@@ -8,6 +8,7 @@
   let busy = false;
   let syncTimer = null;
   let syncingState = false;
+  let syncPending = false;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -209,7 +210,8 @@
     if(data?.id){localStorage.setItem('tuli-cloud-child-id',data.id);await syncAppState();}
   }
   async function syncAppState() {
-    if(!currentUser||syncingState||!window.tuliExportFamilyState)return;
+    if(!currentUser||!window.tuliExportFamilyState)return;
+    if(syncingState){syncPending=true;return;}
     const childId=localStorage.getItem('tuli-cloud-child-id');
     if(!childId)return;
     syncingState=true;
@@ -217,7 +219,10 @@
       const state=window.tuliExportFamilyState();
       const {error}=await client.from('child_app_state').upsert({parent_id:currentUser.id,child_id:childId,state},{onConflict:'child_id'});
       if(error)console.error('TULI app state sync error',error);
-    }finally{syncingState=false;}
+    }finally{
+      syncingState=false;
+      if(syncPending){syncPending=false;scheduleAppStateSync();}
+    }
   }
   function scheduleAppStateSync(){
     if(!currentUser)return;
@@ -295,6 +300,7 @@
     window.TULI_AUTH={client,signOut};
     window.addEventListener('tuli:profile-saved',e=>syncChildProfile(e.detail));
     window.addEventListener('tuli:app-state-changed',scheduleAppStateSync);
+    window.addEventListener('online',scheduleAppStateSync);
     client.auth.onAuthStateChange((event,session)=>{
       if(event==='PASSWORD_RECOVERY'){currentUser=session?.user||null;showRecovery();return;}
       if(event==='SIGNED_OUT'){currentUser=null;showLogin('Sua sessão foi encerrada.');return;}
