@@ -8,13 +8,13 @@ const sw = read('../sw.js');
 const manifestText = read('../manifest.webmanifest');
 const manifest = JSON.parse(manifestText);
 
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)];
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
 assert.ok(inlineScripts.length > 0, 'No inline JavaScript found in index.html');
 inlineScripts.forEach((match, index) => {
   new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
 });
 
-const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map((match) => match[1]);
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 assert.deepEqual([...new Set(duplicates)], [], 'HTML contains duplicate id attributes');
 
@@ -27,15 +27,15 @@ assert.equal(manifest.lang, 'pt-BR', 'App language must remain Brazilian Portugu
 assert.equal(manifest.short_name, 'TULI', 'Manifest short name must be TULI');
 assert.ok(manifest.icons?.some((icon) => icon.src === './icon.svg'), 'Manifest must include the app icon');
 
-const cacheMatch = sw.match(/CACHE_NAME\\s*=\\s*["']([^"']+)["']/);
+const cacheMatch = sw.match(/CACHE_NAME\s*=\s*["']([^"']+)["']/);
 assert.ok(cacheMatch, 'Service worker cache name is missing');
-assert.match(cacheMatch[1], /^tuli-demo-v\\d+$/, 'Service worker cache version must be explicit');
+assert.match(cacheMatch[1], /^tuli-demo-v\d+$/, 'Service worker cache version must be explicit');
 
-const appFilesMatch = sw.match(/APP_FILES\\s*=\\s*\\[([\\s\\S]*?)\\]/);
+const appFilesMatch = sw.match(/APP_FILES\s*=\s*\[([\s\S]*?)\]/);
 assert.ok(appFilesMatch, 'Service worker asset list is missing');
 const appFiles = [...appFilesMatch[1].matchAll(/["']([^"']+)["']/g)].map((match) => match[1]);
 for (const asset of appFiles) {
-  const localPath = asset.replace(/^\\.\\//, '');
+  const localPath = asset.replace(/^\.\//, '');
   assert.ok(fs.existsSync(new URL(`../${localPath}`, import.meta.url)), `Service worker asset does not exist: ${asset}`);
 }
 
