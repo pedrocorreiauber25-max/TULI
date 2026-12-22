@@ -53,3 +53,8 @@ A TULI é uma ferramenta educativa e de apoio. Não diagnostica, não promete de
 - 12 situações cotidianas ilustradas: chuva, sede, higiene, frio, desenho, organização, descanso, cuidado com plantas, leitura, refeições e segurança na rua.
 - Escolhas embaralhadas, repetição de instruções, feedback positivo e possibilidade de tentar novamente.
 - O conteúdo deve ser acompanhado por um adulto e não substitui orientação de segurança ou supervisão.
+
+
+## Verificações automáticas
+
+O repositório inclui verificações básicas executadas pelo GitHub Actions em cada envio para a branch principal e em pull requests. O teste valida a sintaxe dos scripts embutidos, IDs HTML duplicados, elementos essenciais de comunicação, idioma do manifesto, ficheiros em cache e ausência de chaves privilegiadas do Supabase no cliente. Estas verificações são testes estáticos; não substituem testes reais em Android/iOS, testes de acessibilidade, nem auditoria de segurança.
