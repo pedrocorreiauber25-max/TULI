@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const html = read('../index.html');
 const sw = read('../sw.js');
+const auth = read('../auth.js');
 const manifestText = read('../manifest.webmanifest');
 const manifest = JSON.parse(manifestText);
 
@@ -13,6 +14,8 @@ assert.ok(inlineScripts.length > 0, 'No inline JavaScript found in index.html');
 inlineScripts.forEach((match, index) => {
   new vm.Script(match[1], { filename: `index.html:inline-script-${index + 1}` });
 });
+new vm.Script(auth, { filename: 'auth.js' });
+new vm.Script(sw, { filename: 'sw.js' });
 
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
@@ -47,6 +50,8 @@ for (const pattern of forbiddenSecrets) {
 assert.ok(html.includes('function speakSentence()'), 'Communication message playback is missing');
 assert.ok(html.includes('function undoSentence()'), 'Communication undo control is missing');
 assert.ok(html.includes('function saveFavoriteSentence()'), 'Favorite phrase feature is missing');
+assert.ok(auth.includes('syncPending'), 'Family sync must queue updates that occur during an upload');
+assert.ok(auth.includes("window.addEventListener('online',scheduleAppStateSync)"), 'Family sync must retry when connectivity returns');
 
 console.log('TULI smoke checks passed.');
-console.log(`Validated ${inlineScripts.length} inline script(s), ${ids.length} HTML IDs, ${appFiles.length} cached assets, and manifest.`);
+console.log(`Validated ${inlineScripts.length} inline script(s), auth.js, sw.js, ${ids.length} HTML IDs, ${appFiles.length} cached assets, and manifest.`);
